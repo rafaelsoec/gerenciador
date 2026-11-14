@@ -12,7 +12,7 @@ export class Paginador {
     readonly length = input.required<number>();
 
     /** Quantidade de itens por página. Padrão: 10. */
-    readonly pageSize = input<number>(10);
+    readonly pageSize = input<number>(5);
 
     /** Opções disponíveis no seletor de página. */
     readonly pageSizeOptions = input<number[]>([5, 10, 25]);

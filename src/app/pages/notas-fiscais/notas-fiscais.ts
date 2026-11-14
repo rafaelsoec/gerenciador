@@ -13,8 +13,12 @@ import { TipoNotaFiscalLabel } from '../../enums/TipoNotaFiscalEnum';
 import { NaturezaOperacaoEnum } from '../../enums/NaturezaOperacaoEnum';
 import { NaturezaOperacaoPipePipe } from '../../pipes/natureza-pipe';
 import { HttpResponse } from '@angular/common/http';
-import { VisualizadorDocumentoComponent, InputVisualizadorDocumento } from '../../components/visualizador-documento/visualizador-documento.component';
+import {
+  InputVisualizadorDocumento,
+  VisualizadorDocumentoComponent,
+} from '../../components/visualizador-documento/visualizador-documento.component';
 import { MatDialog } from '@angular/material/dialog';
+import { NotaFiscalStatusDTO } from '../../dtos/nota-fiscal/NotaFiscalStatusDTO';
 
 @Component({
   selector: 'app-notas-fiscais',
@@ -32,7 +36,7 @@ export class NotasFiscaisComponent implements OnInit {
   readonly notas = signal<NotaFiscalDTO[]>([]);
   readonly totalElementos = signal<number>(0);
   readonly paginaAtual = signal<number>(0);
-  readonly tamanhoPagina = signal<number>(20);
+  readonly tamanhoPagina = signal<number>(5);
 
   readonly icones: ItemTabela[] = [
     {
@@ -41,7 +45,7 @@ export class NotasFiscaisComponent implements OnInit {
       // icone: new URL('icons/danfe_simplificado.svg', document.baseURI).href,
       // isSvg: true,
       function: (row) => {
-        this.imprimir(row, "DANFE_SIMPLIFICADO");
+        this.imprimir(row, 'DANFE_SIMPLIFICADO');
       },
     },
     {
@@ -50,7 +54,7 @@ export class NotasFiscaisComponent implements OnInit {
       // icone: new URL('icons/nfe.svg', document.baseURI).href,
       // isSvg: true,
       function: (row) => {
-        this.imprimir(row, "NFE");
+        this.imprimir(row, 'NFE');
       },
     },
     {
@@ -59,7 +63,7 @@ export class NotasFiscaisComponent implements OnInit {
       // icone: new URL('icons/nfse.svg', document.baseURI).href,
       // isSvg: true,
       function: (row) => {
-        this.imprimir(row, "NFSE");
+        this.imprimir(row, 'NFSE');
       },
     },
     {
@@ -135,10 +139,8 @@ export class NotasFiscaisComponent implements OnInit {
     });
   }
 
-
-
   imprimir(nota: NotaFiscalDTO, tipo: string): void {
-    const destinatarioEmail = nota.destinatarioEmail ?? "";
+    const destinatarioEmail = nota.destinatarioEmail ?? '';
     const idNota = nota.id;
 
     this.notaFiscalService.gerarPdf(idNota, tipo).subscribe({
@@ -155,21 +157,28 @@ export class NotasFiscaisComponent implements OnInit {
         const nomeArquivo =
           contentDisposition?.match(/filename="?([^"]+)"?/i)?.[1] ?? `nf-${idNota}.pdf`;
 
-        this.dialog.open<VisualizadorDocumentoComponent, InputVisualizadorDocumento, void>(
+        var matDialogRef = this.dialog.open<
           VisualizadorDocumentoComponent,
-          {
-            autoFocus: false,
-            width: '80vw',
-            maxWidth: '80vw',
-            height: '90vh',
-            maxHeight: '90vh',
-            data: {
-              documento: documento,
-              nomeDocumento: nomeArquivo,
-              email: destinatarioEmail
-            }
-          }
-        );
+          InputVisualizadorDocumento,
+          void
+        >(VisualizadorDocumentoComponent, {
+          autoFocus: false,
+          width: '80vw',
+          maxWidth: '80vw',
+          height: '90vh',
+          maxHeight: '90vh',
+          data: {
+            documento: documento,
+            nomeDocumento: nomeArquivo,
+            email: destinatarioEmail,
+          },
+        });
+
+        matDialogRef.afterClosed().subscribe((r) => {
+          this.notaFiscalService
+            .atualizarStatus(new NotaFiscalStatusDTO(nota.id, StatusNotaFiscalEnum.EMITIDA))
+            .subscribe((r) => {});
+        });
       },
       error: (erro) => {
         this.alertaService.erro(erro);

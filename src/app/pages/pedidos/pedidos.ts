@@ -33,7 +33,7 @@ export class PedidosComponent implements OnInit {
   readonly pedidos = signal<PedidoDTO[]>([]);
   readonly totalElementos = signal<number>(0);
   readonly paginaAtual = signal<number>(0);
-  readonly tamanhoPagina = signal<number>(20);
+  readonly tamanhoPagina = signal<number>(5);
 
   documento: any;
 

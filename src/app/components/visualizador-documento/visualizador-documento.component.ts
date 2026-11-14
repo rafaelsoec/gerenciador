@@ -98,6 +98,7 @@ export class VisualizadorDocumentoComponent implements OnChanges, OnDestroy, OnI
           this.emailService.enviar(requisicao).subscribe({
             next: (value) => {
               this.alertaService.sucesso('Email enviado!');
+              this.dialogRef.close("EMAIL_ENVIADO");
             },
             error: (erro) => {
               this.alertaService.erro('Erro ao enviar email!');

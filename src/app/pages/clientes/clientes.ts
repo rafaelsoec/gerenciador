@@ -25,7 +25,7 @@ export class ClientesComponent implements OnInit {
   readonly clientes = signal<ClienteDTO[]>([]);
   readonly totalElementos = signal<number>(0);
   readonly paginaAtual = signal<number>(0);
-  readonly tamanhoPagina = signal<number>(20);
+  readonly tamanhoPagina = signal<number>(5);
 
   readonly colunas: ColunaTabela[] = [
     { campo: 'nome', header: 'Nome', editavel: true, width: '35%', pattern: /^[a-zA-Z ]+$/ },

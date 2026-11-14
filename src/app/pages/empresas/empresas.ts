@@ -25,7 +25,7 @@ export class EmpresasComponent implements OnInit {
   readonly empresas = signal<EmpresaDTO[]>([]);
   readonly totalElementos = signal<number>(0);
   readonly paginaAtual = signal<number>(0);
-  readonly tamanhoPagina = signal<number>(20);
+  readonly tamanhoPagina = signal<number>(5);
 
   readonly colunas: ColunaTabela[] = [
     { campo: 'razaoSocial', header: 'Razao Social', editavel: false, width: '30%' },

@@ -1,10 +1,11 @@
-﻿import { Injectable, inject } from '@angular/core';
+﻿import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams, HttpResponse } from '@angular/common/http';
 import { catchError, from, mergeMap, Observable, throwError } from 'rxjs';
 import { NotaFiscalDTO } from '../dtos/nota-fiscal/NotaFiscalDTO';
 import { RespostaPaginada } from '../dtos/RespostaPaginada';
 import { PaginacaoParams } from './produto.service';
 import { environment } from '../../environments/environment';
+import { NotaFiscalStatusDTO } from '../dtos/nota-fiscal/NotaFiscalStatusDTO';
 
 @Injectable({ providedIn: 'root' })
 export class NotaFiscalService {
@@ -73,5 +74,9 @@ export class NotaFiscalService {
 
   remover(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
+  }
+
+  atualizarStatus(dados: NotaFiscalStatusDTO) {
+    return this.http.put<boolean>(`${this.url}/status`, dados);
   }
 }

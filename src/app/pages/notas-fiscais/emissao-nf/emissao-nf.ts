@@ -1,11 +1,4 @@
-﻿import {
-  ChangeDetectorRef,
-  Component,
-  inject,
-  OnInit,
-  signal,
-  WritableSignal,
-} from '@angular/core';
+﻿import { ChangeDetectorRef, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -40,18 +33,19 @@ import { CampoMoedaComponent } from '../../../components/moeda/moeda.component';
 import { ScrollComponent } from '../../../components/scroll/scroll.component';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { HeaderPaginaComponent } from '../../../shared/header-pagina/header-pagina';
-import { StatusNotaFiscalEnum } from '../../../enums/StatusNotaFiscalEnum';
+import { StatusNotaFiscalEnum, StatusNotaFiscalLabel } from '../../../enums/StatusNotaFiscalEnum';
 import { SelectAutocompleteComponent } from '../../../shared/auto-select/auto-select';
 import { TransportadoraService } from '../../../services/transportadora.service';
 import { OpcaoCampo } from '../../../shared/form-cadastro/form-cadastro';
 
-interface ItemNFForm extends ItemNotaFiscalDTO {}
+export interface ItemNFForm extends ItemNotaFiscalDTO {}
 
-interface EmissaoNFForm {
+export interface EmissaoNFForm {
   // Identificacao
   tipo: TipoNotaFiscalEnum | '';
   naturezaOperacao: NaturezaOperacaoEnum | '';
   serie: string;
+  status: StatusNotaFiscalEnum;
   dataEmissao: string;
   dataEntradaSaida: string;
 
@@ -127,6 +121,11 @@ export class EmissaoNFComponent implements OnInit {
   readonly tiposNF = Object.values(TipoNotaFiscalEnum).map((v) => ({
     value: v,
     label: TipoNotaFiscalLabel[v],
+  }));
+
+  readonly statuses = Object.values(StatusNotaFiscalEnum).map((v) => ({
+    value: v,
+    label: StatusNotaFiscalLabel[v],
   }));
 
   readonly naturezas = Object.values(NaturezaOperacaoEnum).map((v) => ({
@@ -240,9 +239,10 @@ export class EmissaoNFComponent implements OnInit {
       transportadoras: this.transportadoraService.listar({ page: 0, size: 1000 }),
     }).subscribe({
       next: ({ notaFiscal, empresas, transportadoras }) => {
+        this.pedidoId = notaFiscal.pedidoId;
         this.pedidoService.buscarPorId(notaFiscal.pedidoId).subscribe((pedido) => {
           var empresaDTOS = empresas.conteudo;
-          this.recuperarDadosCliente(pedido.clienteId);
+
           this.transportadorasDisponiveis.set(
             transportadoras.conteudo.map((t) => ({
               label: t.nome,
@@ -255,6 +255,7 @@ export class EmissaoNFComponent implements OnInit {
           this.empresa = empresaDTOS[0] ?? null;
           this._preencherForm(pedido, notaFiscal);
           this.carregando.set(false);
+
           this.cdr.detectChanges();
         });
       },
@@ -268,22 +269,23 @@ export class EmissaoNFComponent implements OnInit {
 
   private _preencherForm(pedido: PedidoDTO, notaFiscal: NotaFiscalDTO): void {
     const hoje = DateUtils.formatar(new Date(), 'DD/MM/YYYY');
-
+    const cliente = pedido.cliente;
     this.form = {
       tipo: TipoNotaFiscalEnum.NFE,
       naturezaOperacao: NaturezaOperacaoEnum.VENDA,
       serie: '1',
+      status: StatusNotaFiscalEnum.RASCUNHO,
       dataEmissao: hoje,
       dataEntradaSaida: hoje,
-      destinatarioNome: pedido.clienteNome ?? '',
-      destinatarioIdentificador: '',
-      destinatarioEmail: '',
-      destinatarioLogradouro: '',
-      destinatarioNumero: '',
-      destinatarioBairro: '',
-      destinatarioMunicipio: '',
-      destinatarioUf: '',
-      destinatarioCep: '',
+      destinatarioNome: cliente.nome,
+      destinatarioIdentificador: cliente.identificador,
+      destinatarioEmail: cliente.email,
+      destinatarioLogradouro: cliente.logradouro,
+      destinatarioNumero: cliente.numero,
+      destinatarioBairro: cliente.bairro,
+      destinatarioMunicipio: cliente.municipio,
+      destinatarioUf: cliente.uf,
+      destinatarioCep: cliente.cep,
       transportadoraId: notaFiscal.transportadoraId,
       valorFrete: pedido.frete ?? 0,
       valorSeguro: 0,
@@ -324,7 +326,7 @@ export class EmissaoNFComponent implements OnInit {
       pedidoId: this.pedidoId,
       empresaId: this.empresa.id,
       tipo: this.form.tipo as TipoNotaFiscalEnum,
-      status: StatusNotaFiscalEnum.RASCUNHO,
+      status: this.form.status ?? StatusNotaFiscalEnum.RASCUNHO,
       naturezaOperacao: this.form.naturezaOperacao as NaturezaOperacaoEnum,
       serie: this.form.serie,
       dataEmissao: this.form.dataEmissao,
@@ -380,6 +382,7 @@ export class EmissaoNFComponent implements OnInit {
       tipo: '',
       naturezaOperacao: '',
       serie: '1',
+      status: StatusNotaFiscalEnum.RASCUNHO,
       dataEmissao: '',
       dataEntradaSaida: '',
       destinatarioNome: '',
@@ -398,21 +401,6 @@ export class EmissaoNFComponent implements OnInit {
       formaPagamento: '',
       informacoesAdicionais: '',
     };
-  }
-
-  private recuperarDadosCliente(clienteId: number) {
-    this.clienteService.buscarPorId(clienteId).subscribe((cliente) => {
-      this.form.destinatarioNome = cliente.nome;
-      this.form.destinatarioIdentificador = cliente.identificador;
-      this.form.destinatarioEmail = cliente.email;
-      this.form.destinatarioLogradouro = cliente.logradouro;
-      this.form.destinatarioNumero = cliente.numero;
-      this.form.destinatarioBairro = cliente.bairro;
-      this.form.destinatarioMunicipio = cliente.municipio;
-      this.form.destinatarioUf = cliente.uf;
-      this.form.destinatarioCep = cliente.cep;
-      this.cdr.detectChanges();
-    });
   }
 
   getSubTitulo(): string {

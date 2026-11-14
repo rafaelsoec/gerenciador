@@ -1,6 +1,7 @@
 import { StatusPedidoEnum } from '../../enums/StatusPedidoEnum';
 import { FormaPagamentoEnum } from '../../enums/FormaPagamentoEnum';
 import { ItemPedidoDTO } from './ItemPedidoDTO';
+import { ClienteDTO } from '../cliente/ClienteDTO';
 
 export class PedidoDTO {
   id = 0;
@@ -15,4 +16,5 @@ export class PedidoDTO {
   dataEntrega = '';
   criadoEm = '';
   itens: ItemPedidoDTO[] = [];
+  cliente: ClienteDTO = new ClienteDTO();
 }

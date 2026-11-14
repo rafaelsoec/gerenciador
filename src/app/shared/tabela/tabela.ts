@@ -75,7 +75,7 @@ export class TabelaComponent<T extends Record<string, any>> {
   readonly corTextoHeader = input<string | null>(null);
 
   /** Quantidade de itens por página. Padrão: 10. */
-  readonly itensPorPagina = input<number>(10);
+  readonly itensPorPagina = input<number>(5);
 
   /** Opções disponíveis no seletor de tamanho de página. */
   readonly opcoesPagina = input<number[]>([5, 10, 25]);

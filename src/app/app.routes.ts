@@ -16,6 +16,7 @@ import { TransportadoraComponent } from './pages/transportadoras/transportadora'
 import { CadastroTransportadoraComponent } from './pages/transportadoras/cadastro-transportadora/cadastro-transportadora';
 import { EmpresasComponent } from './pages/empresas/empresas';
 import { CadastroEmpresaComponent } from './pages/empresas/cadastro-empresa/cadastro-empresa';
+import { NovaEmissaoNFComponent } from './pages/notas-fiscais/nova-emissao-nf/nova-emissao-nf';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -53,6 +54,11 @@ export const routes: Routes = [
   { path: 'empresas/nova', component: CadastroEmpresaComponent, canActivate: [authGuard] },
   { path: 'empresas/:id/editar', component: CadastroEmpresaComponent, canActivate: [authGuard] },
   { path: 'notas-fiscais', component: NotasFiscaisComponent, canActivate: [authGuard] },
+  {
+    path: 'notas-fiscais/nova',
+    component: NovaEmissaoNFComponent,
+    canActivate: [authGuard],
+  },
   {
     path: 'notas-fiscais/nova/pedido/:pedidoId',
     component: EmissaoNFComponent,
