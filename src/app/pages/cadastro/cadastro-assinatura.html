@@ -1,0 +1,363 @@
+<div class="login-page cadastro-page">
+
+  <!-- Painel esquerdo -->
+  <aside class="login-brand" aria-hidden="true">
+    <div class="brand-content">
+
+      <div class="brand-logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 25V12M16 16C10 16 7 12 8 7C13 7 17 10 16 16Z"
+                stroke="#A9E0D2" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M16 19C16 13 20 10 25 11C25 16 21 20 16 19Z"
+                stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M9 26H23" stroke="#A9E0D2" stroke-width="2.2"
+                stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="brand-name">Gestando</h1>
+
+      <p class="brand-tagline">
+        Comece a transformar a gestão do seu negócio.
+      </p>
+
+      <ul class="brand-features" aria-label="Recursos do sistema">
+        <li>
+          <span class="feature-icon">
+            <mat-icon>people</mat-icon>
+          </span>
+          Gestão completa de clientes
+        </li>
+
+        <li>
+          <span class="feature-icon">
+            <mat-icon>inventory_2</mat-icon>
+          </span>
+          Controle de produtos e estoque
+        </li>
+
+        <li>
+          <span class="feature-icon">
+            <mat-icon>bar_chart</mat-icon>
+          </span>
+          Relatórios e indicadores
+        </li>
+
+        <li>
+          <span class="feature-icon">
+            <mat-icon>devices</mat-icon>
+          </span>
+          Acesse de onde estiver
+        </li>
+      </ul>
+
+      <div class="brand-trial">
+        <mat-icon>verified</mat-icon>
+        <div>
+          <strong>Experimente gratuitamente</strong>
+          <span>Seu primeiro mês por nossa conta.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-shape brand-shape-1"></div>
+    <div class="brand-shape brand-shape-2"></div>
+    <div class="brand-shape brand-shape-3"></div>
+  </aside>
+
+  <!-- Painel direito -->
+  <main class="login-form-panel cadastro-panel">
+
+    <div class="login-card cadastro-card">
+
+      <header class="login-card-header">
+        <span class="cadastro-etapa">CRIE SUA CONTA</span>
+        <h2>Comece agora!</h2>
+        <p>Informe seus dados e escolha a forma de pagamento.</p>
+      </header>
+
+      <form [formGroup]="form"
+            (ngSubmit)="onSubmit()"
+            novalidate
+            autocomplete="on">
+
+        <!-- Dados da conta -->
+        <section class="cadastro-section">
+
+          <h3>
+            <mat-icon>person_outline</mat-icon>
+            Dados da sua conta
+          </h3>
+
+          <mat-form-field appearance="outline" class="login-field">
+            <mat-label>Nome completo</mat-label>
+            <input matInput
+                   type="text"
+                   formControlName="nome"
+                   placeholder="Seu nome completo"
+                   autocomplete="name" />
+
+            @if (this.form.controls['nome'].hasError('required') &&
+            this.form.controls['nome'].touched) {
+              <mat-error>Nome é obrigatório</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="login-field">
+            <mat-label>E-mail</mat-label>
+            <input matInput
+                   type="email"
+                   formControlName="email"
+                   placeholder="seu@email.com"
+                   autocomplete="email" />
+
+            @if (this.form.controls['email'].hasError('required') &&
+            this.form.controls['email'].touched) {
+              <mat-error>E-mail é obrigatório</mat-error>
+            } @else if (this.form.controls['email'].hasError('email') &&
+            this.form.controls['email'].touched) {
+              <mat-error>Informe um e-mail válido</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="login-field">
+            <mat-label>Senha</mat-label>
+            <input matInput
+                   [type]="mostrarSenha() ? 'text' : 'password'"
+                   formControlName="senha"
+                   autocomplete="new-password" />
+
+            <button mat-icon-button matSuffix type="button"
+                    (click)="toggleSenha()"
+                    [attr.aria-label]="mostrarSenha() ?
+                    'Ocultar senha' : 'Mostrar senha'">
+              <mat-icon>
+                {{ mostrarSenha() ? 'visibility_off' : 'visibility' }}
+              </mat-icon>
+            </button>
+
+            @if (this.form.controls['senha'].hasError('required') &&
+            this.form.controls['senha'].touched) {
+              <mat-error>Senha é obrigatória</mat-error>
+            } @else if (this.form.controls['senha'].hasError('minlength') &&
+            this.form.controls['senha'].touched) {
+              <mat-error>Mínimo de 8 caracteres</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="login-field">
+            <mat-label>Confirmar senha</mat-label>
+            <input matInput
+                   [type]="mostrarSenha() ? 'text' : 'password'"
+                   formControlName="confirmarSenha"
+                   autocomplete="new-password" />
+
+            @if (this.form.controls['confirmarSenha'].touched &&
+            form.hasError('senhasDiferentes')) {
+              <mat-error>As senhas não conferem</mat-error>
+            }
+          </mat-form-field>
+
+        </section>
+
+        <!-- Forma de pagamento -->
+        <section class="cadastro-section pagamento-section">
+
+          <h3>
+            <mat-icon>credit_card</mat-icon>
+            Forma de pagamento
+          </h3>
+
+          <div class="pagamento-opcoes">
+
+            <button type="button"
+                    class="pagamento-opcao"
+                    [class.selecionado]="isFormCartao(formaPagamento())"
+                    (click)="selecionarPagamento(formaPagamento())">
+
+              <mat-icon>credit_card</mat-icon>
+              <span>Cartão de crédito</span>
+
+              @if (isFormCartao(formaPagamento())) {
+                <mat-icon class="opcao-check">check_circle</mat-icon>
+              }
+            </button>
+
+            <button type="button"
+                    class="pagamento-opcao"
+                    [class.selecionado]="isFormPix(formaPagamento())"
+                    (click)="selecionarPagamento(FormaPagamentoEnum.PIX)">
+
+              <mat-icon>qr_code_2</mat-icon>
+              <span>Pix</span>
+
+              @if (formaPagamento() === 'PIX') {
+                <mat-icon class="opcao-check">check_circle</mat-icon>
+              }
+            </button>
+
+          </div>
+
+          @if (isFormCartao(formaPagamento())) {
+
+            <div class="cartao-container">
+
+              <div class="pagamento-seguro">
+                <mat-icon>lock</mat-icon>
+                <span>Pagamento seguro processado pelo Mercado Pago</span>
+              </div>
+
+              <!-- Campos controlados pelo SDK do Mercado Pago -->
+              <div id="form-checkout" class="cartao-form">
+
+                <div class="campo-cartao">
+                  <label>Número do cartão</label>
+                  <div id="form-checkout__cardNumber"
+                       class="mp-input"></div>
+                </div>
+
+                <div class="cartao-linha">
+                  <div class="campo-cartao">
+                    <label>Validade</label>
+                    <div id="form-checkout__expirationDate"
+                         class="mp-input"></div>
+                  </div>
+
+                  <div class="campo-cartao">
+                    <label>CVV</label>
+                    <div id="form-checkout__securityCode"
+                         class="mp-input"></div>
+                  </div>
+                </div>
+
+                <div class="campo-cartao">
+                  <label>Nome impresso no cartão</label>
+                  <input id="form-checkout__cardholderName"
+                         class="mp-input"
+                         type="text"
+                         placeholder="Nome como aparece no cartão" />
+                </div>
+
+                <div class="campo-cartao">
+                  <label>Parcelas</label>
+                  <select id="form-checkout__installments"
+                          class="mp-input"></select>
+                </div>
+
+                <!-- Campos exigidos pelo SDK -->
+                <select id="form-checkout__issuer"
+                        class="mp-campo-auxiliar"></select>
+
+                <select id="form-checkout__identificationType"
+                        class="mp-campo-auxiliar"></select>
+
+                <input id="form-checkout__identificationNumber"
+                       class="mp-campo-auxiliar"
+                       type="text" />
+
+                <input id="form-checkout__cardholderEmail"
+                       class="mp-campo-auxiliar"
+                       type="email"
+                       [value]="this.form.controls['email'].value"
+                       readonly />
+
+              </div>
+
+              <div class="cartao-bandeiras">
+                <span>VISA</span>
+                <span>Mastercard</span>
+                <span>elo</span>
+                <span>American Express</span>
+              </div>
+
+            </div>
+
+          } @else {
+
+            <div class="pix-container">
+              <div class="pix-icon">
+                <mat-icon>qr_code_2</mat-icon>
+              </div>
+
+              <div>
+                <strong>Pagamento via Pix</strong>
+                <p>
+                  Após criar sua conta, vamos gerar um QR Code
+                  para você realizar o pagamento.
+                </p>
+              </div>
+            </div>
+
+          }
+
+        </section>
+
+        <!-- Resumo do plano -->
+        <section class="resumo-plano">
+
+          <div class="resumo-titulo">
+            <div>
+              <strong>Plano Mensal</strong>
+              <span>Acesso completo ao Gestando</span>
+            </div>
+
+            <mat-icon>workspace_premium</mat-icon>
+          </div>
+
+          <div class="resumo-valores">
+            <div>
+              <span>Primeiro mês</span>
+              <strong class="valor-gratis">GRÁTIS</strong>
+            </div>
+
+            <div>
+              <span>Após o período gratuito</span>
+              <strong>{{ valorMensal | moeda }}</strong>
+            </div>
+          </div>
+
+          <p class="resumo-observacao">
+            A cobrança mensal será realizada conforme as condições
+            da assinatura.
+          </p>
+
+        </section>
+
+        <!-- Erro -->
+        @if (erro()) {
+          <div class="login-erro" role="alert">
+            <mat-icon>error_outline</mat-icon>
+            {{ erro() }}
+          </div>
+        }
+
+        <!-- Botão -->
+        <button mat-flat-button
+                type="submit"
+                class="login-btn cadastro-btn"
+                [disabled]="carregando()">
+
+          @if (carregando()) {
+            <mat-spinner diameter="20"></mat-spinner>
+            Processando...
+          } @else {
+            <mat-icon>lock</mat-icon>
+            Criar conta e continuar
+          }
+
+        </button>
+
+        <div class="cadastro-seguranca">
+          <mat-icon>verified_user</mat-icon>
+          Seus dados são protegidos e processados com segurança.
+        </div>
+
+        <footer class="cadastro-footer">
+          Já possui uma conta?
+          <a routerLink="/login">Faça login</a>
+        </footer>
+
+      </form>
+    </div>
+  </main>
+</div>

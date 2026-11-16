@@ -2,8 +2,8 @@
    PÃ¡gina de Dashboard
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .dash-page {
+  /*max-width: 1600px;*/
   padding: 30px clamp(20px, 3vw, 46px) 0;
-  max-width: 1600px;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
@@ -131,7 +131,7 @@
 }
 
 .metric-label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 550;
 }

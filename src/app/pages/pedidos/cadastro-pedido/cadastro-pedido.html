@@ -2,10 +2,11 @@
 
   <!-- Header fixo -->
   <app-header-pagina [titulo]="id ? 'Editar Pedido' : 'Novo Pedido'"
-    [subtitulo]="id ? 'Atualize os dados do pedido' : 'Preencha os dados do pedido'" [enableContent]="true"
-    corBackground="#173B5E" corTexto="#ffffff">
+                     [subtitulo]="id ? 'Atualize os dados do pedido' : 'Preencha os dados do pedido'"
+                     [enableContent]="true"
+                     corBackground="#173B5E" corTexto="#ffffff">
     <div class="p-2">
-      <h3 class="p-2">Total: R$ {{valorCalculado()}}</h3>
+      <h4 class="p-2">Total: R$ {{ valorCalculado() }}</h4>
     </div>
   </app-header-pagina>
 
@@ -21,8 +22,10 @@
           <!-- Cliente -->
           <div class="col-12">
             <app-select-autocomplete label="Cliente" [obrigatorio]="true" placeholder="Digite para buscar..."
-              mode="single" [disabled]="disabled()" [options]="clientes()" [ngModel]="clienteIdSignal()"
-              (ngModelChange)="clienteIdSignal.set($event)" [ngModelOptions]="{ name: 'clienteId' }">
+                                     mode="single" [disabled]="disabled()" [options]="clientes()"
+                                     [ngModel]="clienteIdSignal()"
+                                     (ngModelChange)="clienteIdSignal.set($event)"
+                                     [ngModelOptions]="{ name: 'clienteId' }">
             </app-select-autocomplete>
           </div>
 
@@ -44,9 +47,9 @@
             <mat-form-field appearance="outline" class="campo-full">
               <mat-label>Forma de Pagamento *</mat-label>
               <mat-select name="formaPagamento" [disabled]="disabled()" [ngModel]="formaPagamentoSignal()"
-                (ngModelChange)="formaPagamentoSignal.set($event)">
+                          (ngModelChange)="formaPagamentoSignal.set($event)">
                 @for (opcao of formasPagamento; track opcao.value) {
-                <mat-option [value]="opcao.value">{{ opcao.label }}</mat-option>
+                  <mat-option [value]="opcao.value">{{ opcao.label }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -65,7 +68,7 @@
           <!-- Data de Entrega -->
           <div class="col-12 col-sm-3">
             <app-data label="Data de Entrega *" name="dataEntrega" [(ngModel)]="dataEntregaSignal"
-              [disabled]="disabled()"></app-data>
+                      [disabled]="disabled()"></app-data>
           </div>
 
           <!-- Observação -->
@@ -83,7 +86,7 @@
       <div class="en-secao">
         <h3 class="en-secao-titulo">Itens do Pedido</h3>
         <app-itens-pedido [(itens)]="itensPedido" [disabled]="disabled()" (selectionChange)="onItensAlterados($event)"
-          (totalAlterado)="onTotalAlterado($event)">
+                          (totalAlterado)="onTotalAlterado($event)">
         </app-itens-pedido>
       </div>
 
@@ -93,18 +96,19 @@
   <!-- Footer fixo -->
   <app-footer background="#173B5E">
     <div class="d-flex justify-content-end align-items-center gap-2 w-100 p-2">
+      <!-- FOOTER FIXO -->
+      <div class="form-footer">
+        <button matButton="outlined" type="button" (click)="onCancelar()">
+          <mat-icon fontIcon="close"></mat-icon>
+          Cancelar
+        </button>
 
-      <button class="p-2" matButton="outlined" type="button" (click)="onCancelar()">
-        <mat-icon fontIcon="close"></mat-icon>
-        Cancelar
-      </button>
-
-      <button class="p-2" style="border: 1px solid gray;" matButton="filled" type="submit" form="form-cadastro-pedido"
-        [disabled]="disabled() || invalido()">
-        <mat-icon fontIcon="save"></mat-icon>
-        {{ id ? 'Salvar Alterações' : 'Salvar Pedido' }}
-      </button>
-
+        <button class="p-3"  style="border: 1px solid gray; margin-left: 5px;" matButton="filled" type="submit"
+                [disabled]="disabled() || invalido()">
+          <mat-icon fontIcon="save"></mat-icon>
+          {{ id ? 'Salvar Alterações' : 'Salvar Pedido' }}
+        </button>
+      </div>
     </div>
   </app-footer>
 

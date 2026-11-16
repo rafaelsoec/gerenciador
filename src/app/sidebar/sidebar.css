@@ -51,9 +51,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 4px 16px;
+  padding: 0 4px 5px;
   border-bottom: 1px solid var(--sidebar-border);
-  margin-bottom: 4px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -116,7 +115,6 @@
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 6px;
 
   /* scrollbar fina estilizada */
   scrollbar-width: thin;
@@ -140,7 +138,6 @@
    Rótulo de seção (Principal / Gestão)
 ───────────────────────────────────────────── */
 .nav-section {
-  margin-top: 8px;
   margin-bottom: 2px;
 }
 
@@ -149,8 +146,7 @@
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--sidebar-muted);
-  padding: 0 13px;
-  margin-bottom: 4px;
+  padding: 0 5px;
   white-space: nowrap;
   display: block;
   opacity: 0;
@@ -301,7 +297,6 @@
   position: relative;
   width: 100%;
   border-top: 1px solid var(--sidebar-border);
-  padding-top: 14px;
 }
 
 /* Botão principal do usuário */

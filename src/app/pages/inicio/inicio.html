@@ -18,8 +18,8 @@
   <!-- Welcome -->
   <section class="welcome">
     <div>
-      <h2>Olá! 👋</h2>
-      <p>Acompanhe o desempenho da sua empresa em um só lugar.</p>
+<!--      <h2>Olá! 👋</h2>-->
+      <p class="metric-label">Acompanhe o desempenho da sua empresa em um só lugar.</p>
     </div>
     <div class="period-note">{{ dados.data | data }} a {{ dataHoje | data }}</div>
   </section>
@@ -28,7 +28,7 @@
 
     <!-- Métricas -->
     <section class=" row justify-content-center align-items-stretch mb-4">
-      <div class=" col-sm-12 col-md-6 col-lg-6">
+      <div class=" col-sm-12 col-md-6 col-lg-6 mb-2">
         <article class="card ">
           <div class="metric-top">
             <span class="metric-label">Faturamento</span>
@@ -41,7 +41,7 @@
           <div class="metric-value">{{ dados.faturamento | moeda }}</div>
         </article>
       </div>
-      <div class=" col-sm-12 col-md-6 col-lg-6">
+      <div class=" col-sm-12 col-md-6 col-lg-6 mb-2">
         <article class="card">
           <div class="metric-top">
             <span class="metric-label">Vendas realizadas</span>
@@ -59,7 +59,7 @@
     <!-- Gráfico + Meta -->
     <section class=" row justify-content-center align-items-stretch mb-4">
       @if (graficoFaturamento) {
-      <div class=" col-sm-12 col-md-7 col-lg-7">
+      <div class=" col-sm-12 col-md-7 col-lg-7 mb-2">
         <article class="card">
           <div class="panel-head">
             <div class="col-12 col-lg-12">
@@ -70,7 +70,7 @@
         </article>
       </div>
       }
-      <div [class]="graficoFaturamento ? 'col-sm-12 col-md-5 col-lg-5' : 'col-sm-12 col-md-12 col-lg-12'">
+      <div [class]="graficoFaturamento ? 'col-sm-12 col-md-5 col-lg-5 mb-2' : 'col-sm-12 col-md-12 col-lg-12 mb-2'">
         <article class="card">
           <div class="panel-head">
             <div>
@@ -111,7 +111,7 @@
 
     <!-- Pedidos recentes + Produtos -->
     <section class="row justify-content-center align-items-stretch mb-4">
-      <div class=" col-sm-12 col-md-6 col-lg-6">
+      <div class=" col-sm-12 col-md-6 col-lg-6 mb-2">
         <article class="card">
           <div class="panel-head">
             <div>
@@ -153,7 +153,7 @@
         </article>
       </div>
 
-      <div class=" col-sm-12 col-md-6 col-lg-6">
+      <div class=" col-sm-12 col-md-6 col-lg-6 mb-2">
         <article class="card">
           <div class="panel-head">
             <div>

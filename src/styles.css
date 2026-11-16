@@ -1,17 +1,73 @@
-﻿/* You can add global styles to this file, and also import other style files */
+﻿
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-/* ═══════════════════════════════════════════════════════════════
-   Dark mode — aplicado via classe .dark no <body>
-   ═══════════════════════════════════════════════════════════════ */
+/* ============================================================
+   VARIÁVEIS GLOBAIS — TEMA CLARO
+   ============================================================ */
+
 :root {
   --icone-filter: none;
+
+  --primary: #173B5E;
+  --primary-action: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-light: #DBEAFE;
+
+  --site-background: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #CBD5E1;
+
+  --dark-surface: #FFFFFF;
+  --dark-border: #CBD5E1;
+  --dark-muted: #64748B;
 }
 
-/* Transição global suave ao trocar de tema */
+/* ============================================================
+   TRANSIÇÕES GLOBAIS
+   ============================================================ */
+
 body {
   transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: var(--site-background);
+  color: var(--text);
 }
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+body.dark {
+  background-color: #0F1923;
+  color: #E8EDF3;
+
+  --icone-filter: brightness(0) invert(1);
+
+  --primary: #60A5FA;
+  --primary-action: #2563EB;
+  --primary-hover: #3B82F6;
+  --primary-light: #1E3A5F;
+
+  --site-background: #0F1923;
+  --surface: #1A2533;
+  --surface-2: #212F3F;
+
+  --text: #E8EDF3;
+  --muted: #94A3B8;
+  --border: #334155;
+
+  --dark-surface: #1A2533;
+  --dark-border: #334155;
+  --dark-muted: #94A3B8;
+}
+
+/* ============================================================
+   LOADING OVERLAY
+   ============================================================ */
+
 .cdk-overlay-container .loading-overlay {
   position: fixed !important;
   inset: 0 !important;
@@ -29,112 +85,111 @@ body {
   object-fit: contain;
 }
 
-body.dark {
-  background-color: #0f1923;
-  color: #e8edf3;
-  --icone-filter: brightness(0) invert(1);
+/* ============================================================
+   CARDS
+   ============================================================ */
 
-  /* ── CSS custom properties usadas pela página de início ── */
-  --site-background: #0f1923;
-  --surface: #1a2533;
-  --surface-2: #212f3f;
-  --text: #e8edf3;
-  --muted: #8a9ab0;
-  --border: #2a3a4d;
-
-  /* legado */
-  --dark-surface: #1a2533;
-  --dark-border: #2a3a4d;
-  --dark-muted: #8a9ab0;
-}
-
-/* ── Dashboard: hardcoded-color overrides (global para escapar do
-      ViewEncapsulation do componente app-inicio) ── */
 body.dark .card {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
   box-shadow: 0 5px 18px #00000030;
 }
 
+/* ============================================================
+   ÍCONES E INDICADORES
+   ============================================================ */
+
 body.dark .ic-blue {
-  background: #1a2e45;
-  color: #7ab3e8;
+  background: #1A2E45;
+  color: #7AB3E8;
 }
 
 body.dark .ic-green {
-  background: #15302a;
-  color: #4dcba8;
+  background: #15302A;
+  color: #4DCBA8;
 }
 
 body.dark .ic-amber {
-  background: #2e2310;
-  color: #e8b46a;
+  background: #2E2310;
+  color: #E8B46A;
 }
 
 body.dark .ic-purple {
-  background: #251a38;
-  color: #b899e8;
-}
-
-body.dark .status-badge.paid {
-  background: #12312a;
-  color: #4cd6a6;
-}
-
-body.dark .status-badge.pending {
-  background: #2e2410;
-  color: #e8b46a;
-}
-
-body.dark .status-badge.cancelled {
-  background: #321616;
-  color: #e88888;
-}
-
-body.dark .trend {
-  background: #12312a;
-  color: #4cd6a6;
-}
-
-body.dark .trend.down {
-  background: #321616;
-  color: #e88888;
+  background: #251A38;
+  color: #B899E8;
 }
 
 body.dark .mini-avatar {
-  background: #1e3248;
-  color: #7ab3e8;
+  background: #1E3248;
+  color: #7AB3E8;
 }
 
-body.dark .date-select {
-  color-scheme: dark;
+/* ============================================================
+   STATUS E TENDÊNCIAS
+   ============================================================ */
+
+body.dark .status-badge.paid,
+body.dark .trend {
+  background: #12312A;
+  color: #4CD6A6;
 }
 
-/* ── Texto básico ── */
-body.dark h1, body.dark h2, body.dark h3,
-body.dark h4, body.dark h5, body.dark h6,
-body.dark p, body.dark span, body.dark label {
-  color: #e2e8f0;
+body.dark .status-badge.pending {
+  background: #2E2410;
+  color: #E8B46A;
+}
+
+body.dark .status-badge.cancelled,
+body.dark .trend.down {
+  background: #321616;
+  color: #E88888;
+}
+
+/* ============================================================
+   TEXTOS
+   ============================================================ */
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6,
+body.dark p,
+body.dark span,
+body.dark label {
+  color: #E2E8F0;
 }
 
 body.dark p.muted,
 body.dark .text-muted {
-  color: #94a3b8 !important;
+  color: #94A3B8 !important;
 }
 
-/* ── Angular Material: tabela ── */
+body.dark .secao-label,
+body.dark .campo-radio-label {
+  color: #94A3B8 !important;
+}
+
+/* ============================================================
+   ANGULAR MATERIAL — TABELAS
+   ============================================================ */
+
 body.dark .mat-mdc-table {
-  background-color: #1e293b;
-  color: #e2e8f0;
+  background-color: #1E293B;
+  color: #E2E8F0;
 }
 
 body.dark .mat-mdc-row,
 body.dark .mat-mdc-header-row,
 body.dark .mat-mdc-footer-row {
-  background-color: #1e293b;
+  background-color: #1E293B;
 }
 
 body.dark .mat-mdc-cell,
 body.dark .mat-mdc-footer-cell {
-  color: #e2e8f0;
+  color: #E2E8F0;
   border-bottom-color: #334155;
 }
 
@@ -142,21 +197,27 @@ body.dark .mat-mdc-row:hover .mat-mdc-cell {
   background-color: #263245;
 }
 
-/* ── Angular Material: paginador ── */
+/* ============================================================
+   ANGULAR MATERIAL — PAGINADOR
+   ============================================================ */
+
 body.dark .mat-mdc-paginator {
-  background-color: #1e293b;
-  color: #e2e8f0;
+  background-color: #1E293B;
+  color: #E2E8F0;
 }
 
 body.dark .mat-mdc-paginator .mat-mdc-select-value,
 body.dark .mat-mdc-paginator .mat-mdc-paginator-range-label,
 body.dark .mat-mdc-paginator .mat-mdc-icon-button {
-  color: #e2e8f0;
+  color: #E2E8F0;
 }
 
-/* ── Angular Material: form fields ── */
+/* ============================================================
+   ANGULAR MATERIAL — FORMULÁRIOS
+   ============================================================ */
+
 body.dark .mat-mdc-form-field {
-  color: #e2e8f0;
+  color: #E2E8F0;
 }
 
 body.dark .mat-mdc-text-field-wrapper {
@@ -170,189 +231,38 @@ body.dark .mdc-notched-outline__trailing {
 }
 
 body.dark .mat-mdc-input-element {
-  color: #e2e8f0 !important;
-  caret-color: #3b82f6;
+  color: #E2E8F0 !important;
+  caret-color: #60A5FA;
 }
 
 body.dark .mat-mdc-floating-label {
-  color: #94a3b8 !important;
+  color: #94A3B8 !important;
 }
 
-/* ── Angular Material: dialog ── */
+/* ============================================================
+   ANGULAR MATERIAL — DIALOG
+   ============================================================ */
+
 body.dark .mat-mdc-dialog-container .mdc-dialog__surface {
-  background-color: #1e293b;
-  color: #e2e8f0;
+  background-color: #1E293B;
+  color: #E2E8F0;
 }
 
-/* ── Angular Material: select / dropdown ── */
+/* ============================================================
+   ANGULAR MATERIAL — SELECT
+   ============================================================ */
+
 body.dark .mat-mdc-select-value {
-  color: #e2e8f0 !important;
+  color: #E2E8F0 !important;
 }
 
 body.dark .mat-mdc-option {
-  background-color: #1e293b;
-  color: #e2e8f0;
+  background-color: #1E293B;
+  color: #E2E8F0;
 }
 
 body.dark .mat-mdc-option:hover {
   background-color: #263245 !important;
-}
-
-/* ── Bootstrap override ── */
-body.dark .container,
-body.dark .container-fluid {
-  background-color: transparent;
-}
-
-.alerta-sucesso {
-  background-color: #2e7d32 !important;
-  color: white !important;
-}
-
-.alerta-erro {
-  background-color: #c62828 !important;
-  color: white !important;
-}
-
-.alerta-aviso {
-  background-color: #ed8c00 !important;
-  color: white !important;
-}
-
-/* Elementos internos do Angular Material */
-.alerta-sucesso .mdc-snackbar__surface,
-.alerta-erro .mdc-snackbar__surface,
-.alerta-aviso .mdc-snackbar__surface {
-  background-color: inherit !important;
-}
-
-.alerta-sucesso .mat-mdc-snack-bar-label,
-.alerta-erro .mat-mdc-snack-bar-label,
-.alerta-aviso .mat-mdc-snack-bar-label {
-  color: white !important;
-}
-
-.alerta-sucesso .mat-mdc-button,
-.alerta-erro .mat-mdc-button,
-.alerta-aviso .mat-mdc-button {
-  color: white !important;
-}
-
-
-/* ── Botões do footer ────────────────────────────────────────────────── */
-:host ::ng-deep .mat-mdc-outlined-button {
-  border-color: rgba(255, 255, 255, 0.7) !important;
-  color: #ffffff !important;
-}
-
-:host ::ng-deep .mat-mdc-outlined-button .mdc-button__label {
-  color: #ffffff !important;
-}
-
-:host ::ng-deep .mat-mdc-outlined-button .mat-icon {
-  color: #ffffff !important;
-}
-
-:host ::ng-deep .mdc-button--outlined {
-  --mdc-outlined-button-outline-color: rgba(255, 255, 255, 0.7);
-  --mdc-outlined-button-label-text-color: #ffffff;
-}
-
-:host ::ng-deep .mat-mdc-unelevated-button:not(:disabled),
-:host ::ng-deep .mat-mdc-raised-button:not(:disabled),
-:host ::ng-deep button[matbutton="filled"]:not(:disabled) {
-  background-color: #ffffff !important;
-  color: #173B5E !important;
-}
-
-:host ::ng-deep button[matbutton="filled"]:not(:disabled) .mdc-button__label,
-:host ::ng-deep button[matbutton="filled"]:not(:disabled) .mat-icon {
-  color: #173B5E !important;
-}
-
-:host ::ng-deep button[matbutton="filled"]:disabled {
-  background-color: rgba(255, 255, 255, 0.25) !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-}
-
-
-/* ── Angular Material: datepicker calendar popup ──────────────────────────── */
-body.dark .mat-datepicker-content {
-  background-color: #1e293b !important;
-  color: #e2e8f0 !important;
-}
-
-body.dark .mat-calendar-body-cell-content,
-body.dark .mat-calendar-body-label,
-body.dark .mat-calendar-period-button,
-body.dark .mat-calendar-arrow,
-body.dark .mat-calendar-table-header th,
-body.dark .mat-calendar-body-today:not(.mat-calendar-body-selected) {
-  color: #e2e8f0 !important;
-}
-
-body.dark .mat-calendar-next-button,
-body.dark .mat-calendar-previous-button {
-  color: #e2e8f0 !important;
-}
-
-body.dark .mat-calendar-body-selected {
-  background-color: #3b82f6 !important;
-  color: #ffffff !important;
-}
-
-body.dark .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
-  > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
-  background-color: #263245 !important;
-}
-
-body.dark .mat-calendar-header {
-  background-color: #1e293b !important;
-}
-
-body.dark .mat-datepicker-content .mat-calendar-body-today:not(.mat-calendar-body-selected) {
-  border-color: #3b82f6 !important;
-}
-
-
-/* ── Labels de seção e radio (hardcoded rgba(0,0,0,0.6) → dark override) ── */
-body.dark .secao-label,
-body.dark .campo-radio-label {
-  color: #94a3b8 !important;
-}
-
-/* ── Tabela de itens do pedido: dark mode ── */
-body.dark .itens-tabela tbody tr {
-  border-bottom-color: #334155 !important;
-}
-
-body.dark .itens-tabela tbody tr:hover {
-  background-color: #263245 !important;
-}
-
-body.dark .itens-tabela tbody td {
-  color: #e2e8f0;
-}
-
-/* ── Botão adicionar item (ícone) no dark ── */
-body.dark .btn-adicionar-icon {
-  color: #7ab3e8;
-}
-
-body.dark .btn-editar {
-  color: #94a3b8;
-}
-
-body.dark .btn-remover {
-  color: #e88888;
-}
-
-body.dark .btn-confirmar {
-  color: #4dcba8;
-}
-
-body.dark .btn-cancelar-edicao {
-  color: #e88888;
 }
 
 .mat-mdc-option.mdc-list-item--selected,
@@ -364,16 +274,145 @@ body.dark .btn-cancelar-edicao {
 
 .mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text,
 .mat-mdc-option.mat-mdc-option-active .mdc-list-item__primary-text {
-  color: #ffffff !important;
+  color: #FFFFFF !important;
 }
 
-body.dark .cor-branca {
-  color: #fff !important;
+/* ============================================================
+   ANGULAR MATERIAL — BOTÕES
+   ============================================================ */
+
+/* Outlined */
+body.dark .mat-mdc-outlined-button {
+  border-color: #60A5FA !important;
+  color: #60A5FA !important;
 }
 
-body.dark .icone-branco {
-  color: #fff !important;
+body.dark .mat-mdc-outlined-button .mdc-button__label,
+body.dark .mat-mdc-outlined-button .mat-icon {
+  color: #60A5FA !important;
 }
+
+body.dark .mdc-button--outlined {
+  --mdc-outlined-button-outline-color: #60A5FA;
+  --mdc-outlined-button-label-text-color: #60A5FA;
+}
+
+/* Filled e Raised */
+body.dark .mat-mdc-unelevated-button:not(:disabled),
+body.dark .mat-mdc-raised-button:not(:disabled),
+body.dark button[matbutton="filled"]:not(:disabled) {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+body.dark button[matbutton="filled"]:not(:disabled) .mdc-button__label,
+body.dark button[matbutton="filled"]:not(:disabled) .mat-icon {
+  color: #FFFFFF !important;
+}
+
+/* Hover */
+body.dark .mat-mdc-unelevated-button:hover:not(:disabled),
+body.dark .mat-mdc-raised-button:hover:not(:disabled) {
+  background-color: #1D4ED8 !important;
+}
+
+/* Disabled */
+body.dark button[matbutton="filled"]:disabled {
+  background-color: #334155 !important;
+  color: #94A3B8 !important;
+}
+
+/* ============================================================
+   BOOTSTRAP
+   ============================================================ */
+
+body.dark .container,
+body.dark .container-fluid {
+  background-color: transparent;
+}
+
+/* ============================================================
+   ALERTAS
+   ============================================================ */
+
+.alerta-sucesso {
+  background-color: #2E7D32 !important;
+  color: #FFFFFF !important;
+}
+
+.alerta-erro {
+  background-color: #C62828 !important;
+  color: #FFFFFF !important;
+}
+
+.alerta-aviso {
+  background-color: #ED8C00 !important;
+  color: #FFFFFF !important;
+}
+
+.alerta-sucesso .mdc-snackbar__surface,
+.alerta-erro .mdc-snackbar__surface,
+.alerta-aviso .mdc-snackbar__surface {
+  background-color: inherit !important;
+}
+
+.alerta-sucesso .mat-mdc-snack-bar-label,
+.alerta-erro .mat-mdc-snack-bar-label,
+.alerta-aviso .mat-mdc-snack-bar-label,
+.alerta-sucesso .mat-mdc-button,
+.alerta-erro .mat-mdc-button,
+.alerta-aviso .mat-mdc-button {
+  color: #FFFFFF !important;
+}
+
+/* ============================================================
+   DATEPICKER
+   ============================================================ */
+
+body.dark .date-select {
+  color-scheme: dark;
+}
+
+body.dark .mat-datepicker-content {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+}
+
+body.dark .mat-calendar-body-cell-content,
+body.dark .mat-calendar-body-label,
+body.dark .mat-calendar-period-button,
+body.dark .mat-calendar-arrow,
+body.dark .mat-calendar-table-header th,
+body.dark .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  color: #E2E8F0 !important;
+}
+
+body.dark .mat-calendar-next-button,
+body.dark .mat-calendar-previous-button {
+  color: #E2E8F0 !important;
+}
+
+body.dark .mat-calendar-body-selected {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+body.dark .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
+> .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+  background-color: #263245 !important;
+}
+
+body.dark .mat-calendar-header {
+  background-color: #1E293B !important;
+}
+
+body.dark .mat-datepicker-content .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: #60A5FA !important;
+}
+
+/* ============================================================
+   TABELA DE ITENS
+   ============================================================ */
 
 .itens-tabela {
   width: 100%;
@@ -389,8 +428,8 @@ body.dark .icone-branco {
   }
 
   thead tr {
-    background-color: #173B5E;
-    color: #ffffff;
+    background-color: var(--primary);
+    color: #FFFFFF;
   }
 
   thead th {
@@ -400,10 +439,55 @@ body.dark .icone-branco {
   }
 
   tbody tr {
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--border);
   }
 
   tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: var(--primary-light);
   }
+}
+
+body.dark .itens-tabela tbody tr {
+  border-bottom-color: #334155 !important;
+}
+
+body.dark .itens-tabela tbody tr:hover {
+  background-color: #263E59 !important;
+}
+
+body.dark .itens-tabela tbody td {
+  color: #E2E8F0;
+}
+
+/* ============================================================
+   BOTÕES DE AÇÃO DOS ITENS
+   ============================================================ */
+
+body.dark .btn-adicionar-icon {
+  color: #60A5FA;
+}
+
+body.dark .btn-editar {
+  color: #94A3B8;
+}
+
+body.dark .btn-remover {
+  color: #E88888;
+}
+
+body.dark .btn-confirmar {
+  color: #4DCBA8;
+}
+
+body.dark .btn-cancelar-edicao {
+  color: #E88888;
+}
+
+/* ============================================================
+   CLASSES UTILITÁRIAS
+   ============================================================ */
+
+body.dark .cor-branca,
+body.dark .icone-branco {
+  color: rgba(252, 252, 252, 0.76) !important;
 }
