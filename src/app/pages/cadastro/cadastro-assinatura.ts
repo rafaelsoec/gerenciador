@@ -15,7 +15,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-cadastro-assinatura',
   templateUrl: './cadastro-assinatura.html',
-  styleUrl: './cadastro-assinatura.scss',
+  styleUrl: './cadastro-assinatura.css',
   imports: [
     MatIcon,
     MatError,
