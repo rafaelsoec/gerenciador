@@ -7,7 +7,8 @@
   </div>
 
   @if (nomeBotao()) {
-  <button matButton="filled" type="button" class="botao-acao" (click)="onBotaoClicado()">
+  <button matButton="filled" type="button" class="botao-acao" (click)="onBotaoClicado()"
+          [attr.data-tutorial]="dataTutorial() || null">
     <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon>
     {{ nomeBotao() }}
   </button>

@@ -69,9 +69,9 @@
           }
 
           @if (campo.tipo === 'moeda') {
-            <div class="campo-checkbox">
+            <div >
               <app-moeda
-                [label]=" campo.obrigatorio ? 'Desconto *' : 'Desconto'"
+                [label]=" campo.obrigatorio ? campo.label +' *' : campo.label"
                 name="desconto"
                 [(ngModel)]="_form()[campo.nome]"
               />

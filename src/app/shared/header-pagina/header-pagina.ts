@@ -23,6 +23,9 @@ export class HeaderPaginaComponent {
    */
   readonly nomeBotao = input<string>('');
 
+  /** Valor do atributo data-tutorial no botão de ação. */
+  readonly dataTutorial = input<string>('');
+
   /**
    * Cor de fundo do header.
    * Aceita qualquer valor CSS válido: '#173B5E', 'royalblue', 'var(--cor)', etc.

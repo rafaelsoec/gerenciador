@@ -40,7 +40,8 @@
         <li class="menu-item" role="listitem">
           <a class="menu-btn" style="text-decoration: none;" [routerLink]="item.route" routerLinkActive="active"
             (click)="toggleMobile()" #rla="routerLinkActive" [attr.aria-label]="item.ariaLabel"
-            [attr.aria-current]="rla.isActive ? 'page' : null">
+            [attr.aria-current]="rla.isActive ? 'page' : null"
+            [attr.data-tutorial]="'menu-' + item.id">
             <span class="icon" aria-hidden="true" [innerHTML]="item.svg"></span>
             <span class="label" aria-hidden="true">{{ item.label }}</span>
           </a>

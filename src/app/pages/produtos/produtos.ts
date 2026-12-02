@@ -34,8 +34,15 @@ export class ProdutosComponent implements OnInit {
   readonly tamanhoPagina = signal<number>(5);
 
   readonly colunas: ColunaTabela[] = [
+    {
+      campo: 'ncm',
+      header: 'NCM',
+      editavel: true,
+      width: '5%',
+      mascara: '0000.00.00',
+    },
     { campo: 'nome', header: 'Nome', editavel: true, width: '30%' },
-    { campo: 'descricao', header: 'Descrição', editavel: true, width: '40%' },
+    { campo: 'descricao', header: 'Descrição', editavel: true, width: '35%' },
     {
       campo: 'preco',
       header: 'Preço (R$)',
@@ -49,14 +56,15 @@ export class ProdutosComponent implements OnInit {
   readonly camposProduto: CampoFormulario[] = [
     { nome: 'nome', label: 'Nome', tipo: 'text', obrigatorio: true, col: 12 },
     { nome: 'descricao', label: 'Descrição', tipo: 'text', obrigatorio: false, col: 12 },
+    { nome: 'ncm', label: 'NCM', tipo: 'text', mascara: '0000.00.00', obrigatorio: true, col: 4 },
     {
       nome: 'preco',
       label: 'Preço (R$)',
       tipo: 'moeda',
       obrigatorio: true,
-      col: 6,
+      col: 4,
     },
-    { nome: 'estoque', label: 'Estoque', tipo: 'text', obrigatorio: true, col: 6 },
+    { nome: 'estoque', label: 'Estoque', tipo: 'text', obrigatorio: true, col: 4 },
   ];
 
   ngOnInit(): void {
@@ -105,6 +113,7 @@ export class ProdutosComponent implements OnInit {
         descricao = '';
         preco = 0;
         estoque = 0;
+        ncm = '';
       },
     ) as unknown as Omit<ProdutoDTO, 'id'> & { id: number };
     return this.produtoService.criar(produtoConvertido).pipe(
