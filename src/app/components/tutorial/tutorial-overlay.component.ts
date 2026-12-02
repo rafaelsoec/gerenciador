@@ -1,15 +1,7 @@
-import {
-  Component,
-  inject,
-  effect,
-  signal,
-  NgZone,
-  PLATFORM_ID,
-  OnDestroy,
-} from '@angular/core';
+import { Component, effect, inject, NgZone, OnDestroy, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
-import { TutorialService, TUTORIAIS } from '../../services/tutorial.service';
+import { TUTORIAIS, TutorialService } from '../../services/tutorial.service';
 
 interface Rect {
   top: number;
@@ -41,7 +33,11 @@ export class TutorialOverlayComponent implements OnDestroy {
   protected menuAberto = false;
 
   protected alvoRect = signal<Rect | null>(null);
-  protected tooltipPos = signal<TooltipPos>({ top: '50%', left: '50%', transform: 'translate(-50%,-50%)' });
+  protected tooltipPos = signal<TooltipPos>({
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%,-50%)',
+  });
 
   private _resizeObserver?: ResizeObserver;
   private _rafId?: number;
@@ -112,26 +108,38 @@ export class TutorialOverlayComponent implements OnDestroy {
         left = r.right + 16;
         top = cy;
         transform = 'translateY(-50%)';
-        if (left + tooltipW > vw) { left = r.left - tooltipW - 16; transform = 'translateY(-50%)'; }
+        if (left + tooltipW > vw) {
+          left = r.left - tooltipW - 16;
+          transform = 'translateY(-50%)';
+        }
         break;
       case 'left':
         left = r.left - tooltipW - 16;
         top = cy;
         transform = 'translateY(-50%)';
-        if (left < 0) { left = r.right + 16; transform = 'translateY(-50%)'; }
+        if (left < 0) {
+          left = r.right + 16;
+          transform = 'translateY(-50%)';
+        }
         break;
       case 'top':
         top = r.top - tooltipH - 16;
         left = cx;
         transform = 'translateX(-50%)';
-        if (top < 0) { top = r.bottom + 16; transform = 'translateX(-50%)'; }
+        if (top < 0) {
+          top = r.bottom + 16;
+          transform = 'translateX(-50%)';
+        }
         break;
       case 'bottom':
       default:
         top = r.bottom + 16;
         left = cx;
         transform = 'translateX(-50%)';
-        if (top + tooltipH > vh) { top = r.top - tooltipH - 16; transform = 'translateX(-50%)'; }
+        if (top + tooltipH > vh) {
+          top = r.top - tooltipH - 16;
+          transform = 'translateX(-50%)';
+        }
         break;
     }
 
@@ -158,9 +166,15 @@ export class TutorialOverlayComponent implements OnDestroy {
     this.tutorial.iniciar(id, this.router);
   }
 
-  protected proximo(): void { this.tutorial.proximo(); }
-  protected anterior(): void { this.tutorial.anterior(); }
-  protected encerrar(): void { this.tutorial.encerrar(); }
+  protected proximo(): void {
+    this.tutorial.proximo();
+  }
+  protected anterior(): void {
+    this.tutorial.anterior();
+  }
+  protected encerrar(): void {
+    this.tutorial.encerrar();
+  }
 
   protected get porcentagem(): number {
     const total = this.tutorial.totalPassos();
@@ -171,5 +185,18 @@ export class TutorialOverlayComponent implements OnDestroy {
   ngOnDestroy(): void {
     if (this._rafId) cancelAnimationFrame(this._rafId);
     this._resizeObserver?.disconnect();
+  }
+
+  protected rotaHabilitada() {
+    let rotaValida: Boolean = false;
+    TUTORIAIS.forEach((tutorial) => {
+      tutorial.passos.forEach((passo) => {
+        if (this.router.url == passo.rota) {
+          rotaValida = true;
+        }
+      });
+    });
+
+    return rotaValida;
   }
 }

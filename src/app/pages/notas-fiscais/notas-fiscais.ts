@@ -9,7 +9,7 @@ import { AlertaService } from '../../services/alerta.service';
 import { ColunaTabela, ItemTabela, TabelaComponent } from '../../shared/tabela/tabela';
 import { HeaderPaginaComponent } from '../../shared/header-pagina/header-pagina';
 import { StatusNotaFiscalEnum, StatusNotaFiscalLabel } from '../../enums/StatusNotaFiscalEnum';
-import { TipoNotaFiscalLabel } from '../../enums/TipoNotaFiscalEnum';
+import { TipoNotaFiscalEnum, TipoNotaFiscalLabel } from '../../enums/TipoNotaFiscalEnum';
 import { NaturezaOperacaoEnum } from '../../enums/NaturezaOperacaoEnum';
 import { NaturezaOperacaoPipePipe } from '../../pipes/natureza-pipe';
 import { HttpResponse } from '@angular/common/http';
@@ -51,6 +51,7 @@ export class NotasFiscaisComponent implements OnInit {
     {
       nome: 'Imprimir NFE',
       icone: 'assignment',
+      condicao: (nota) => this.validarTipoNota(nota, TipoNotaFiscalEnum.NFE),
       // icone: new URL('icons/nfe.svg', document.baseURI).href,
       // isSvg: true,
       function: (row) => {
@@ -60,6 +61,7 @@ export class NotasFiscaisComponent implements OnInit {
     {
       nome: 'Imprimir NFSE',
       icone: 'article',
+      condicao: (nota) => this.validarTipoNota(nota, TipoNotaFiscalEnum.NFSE),
       // icone: new URL('icons/nfse.svg', document.baseURI).href,
       // isSvg: true,
       function: (row) => {
@@ -98,6 +100,10 @@ export class NotasFiscaisComponent implements OnInit {
 
   ngOnInit(): void {
     this._buscar(0, this.tamanhoPagina());
+  }
+
+  private validarTipoNota(nota: NotaFiscalDTO, tipoPerm: TipoNotaFiscalEnum) {
+    return nota.tipo == tipoPerm;
   }
 
   private _buscar(page: number, size: number): void {

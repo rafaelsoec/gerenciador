@@ -5,10 +5,13 @@
   quantidade: number;
   precoUnitario: number;
   desconto: number;
-  aliquotaIcms: number;
-  aliquotaIpi: number;
-  aliquotaPis: number;
-  aliquotaCofins: number;
+  icms: number;
+  ipi: number;
+  pis: number;
+  issqn: number;
+  inss: number;
+  ir: number;
+  cofins: number;
   ncm: string;
   cfop: string;
   subtotal: number;

@@ -15,9 +15,11 @@ import { TutorialOverlayComponent } from './components/tutorial/tutorial-overlay
 })
 export class App {
   private readonly router = inject(Router);
+  public readonly exibeTutorial = true;
 
   constructor() {
     inject(TemaService).inicializar();
+    this.exibeTutorial = true;
   }
 
   readonly mostrarSidebar = toSignal(

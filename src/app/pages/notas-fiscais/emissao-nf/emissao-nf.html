@@ -11,11 +11,12 @@
       <!-- Corpo com scroll -->
       <div class="">
         <div>
-          <form id="form-nf" (ngSubmit)="onSalvar()" novalidate>
+          <form id="form-nf" novalidate>
 
             <!-- ==== SECAO: EMITENTE ==== -->
             @if (empresa) {
               <div class="en-secao en-secao-emitente">
+                <h3 class="en-secao-titulo">Identificação do Emissor</h3>
                 <div class="emitente-container mb-4">
                   <label>Emitente: </label>
                   <mat-select style="border-bottom: 1px solid #C3C3C3; width: 20%" name="tipo" [(ngModel)]="empresa"
@@ -54,7 +55,8 @@
                 <div class="col-12 col-sm-4">
                   <mat-form-field appearance="outline" class="campo-full">
                     <mat-label>Tipo de Nota</mat-label>
-                    <mat-select name="tipo" [(ngModel)]="form.tipo" [ngModelOptions]="{ standalone: true }" required>
+                    <mat-select [disabled]="true" name="tipo" [(ngModel)]="form.tipo"
+                                [ngModelOptions]="{ standalone: true }" required>
                       @for (t of tiposNF; track t.value) {
                         <mat-option [value]="t.value">{{ t.label }}</mat-option>
                       }
@@ -147,7 +149,8 @@
                 <div class="col-12 col-sm-3">
                   <mat-form-field appearance="outline" class="campo-full">
                     <mat-label>Número</mat-label>
-                    <input matInput name="destinatarioNumero" [(ngModel)]="form.destinatarioNumero" maxlength="20" />
+                    <input disabled matInput name="destinatarioNumero" [(ngModel)]="form.destinatarioNumero"
+                           maxlength="20" />
                   </mat-form-field>
                 </div>
 
@@ -215,14 +218,22 @@
                     <th>Produto</th>
                     <th>NCM</th>
                     <th>CFOP</th>
-                    <th class="col-num">Qtd</th>
-                    <th class="col-num">Vl. Unit.</th>
-                    <th class="col-num">Desconto</th>
-                    <th class="col-num">ICMS %</th>
-                    <th class="col-num">IPI %</th>
-                    <th class="col-num">PIS %</th>
-                    <th class="col-num">COFINS %</th>
-                    <th class="col-num">Subtotal</th>
+                    <th class="">Qtd</th>
+                    <th class="">Vl. Unit.</th>
+                    <th class="">Desconto</th>
+                    @if (isNotaServico()) {
+                      <th class="">ISSQN</th>
+                      <th class="">INSS</th>
+                      <th class="">IRRF</th>
+                      <th class="">PIS</th>
+                      <th class="">COFINS</th>
+                    } @else {
+                      <th class="">ICMS %</th>
+                      <th class="">IPI %</th>
+                      <th class="">PIS %</th>
+                      <th class="">COFINS %</th>
+                    }
+                    <th class="">Subtotal</th>
                   </tr>
                   </thead>
                   <tbody>
@@ -240,45 +251,58 @@
                                  placeholder="5102" />
                         </td>
 
-                        <td class="col-num">
+                        <td class="">
                           <input class="en-input-tabela en-input-num" type="number" min="1"
                                  [(ngModel)]="item.quantidade"
                                  [name]="'qty_' + i" (ngModelChange)="recalcularSubtotal(item)" />
                         </td>
 
-                        <td class="col-num">
+                        <td class="">
                           <input class="en-input-tabela en-input-num" type="number" min="0" step="0.01"
                                  [(ngModel)]="item.precoUnitario" [name]="'vunit_' + i"
                                  (ngModelChange)="recalcularSubtotal(item)" />
                         </td>
 
-                        <td class="col-num">
+                        <td class="">
                           <input class="en-input-tabela en-input-num" type="number" min="0" step="0.01"
                                  [(ngModel)]="item.desconto" [name]="'desc_' + i"
                                  (ngModelChange)="recalcularSubtotal(item)" />
                         </td>
 
-                        <td class="col-num">
+                        @if (isNotaServico()) {
+                          <td class="">
+                            <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                   [(ngModel)]="item.issqn" [name]="'issqn_' + i" />
+                          </td>
+                          <td class="">
+                            <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                   [(ngModel)]="item.inss" [name]="'inss_' + i" />
+                          </td>
+                          <td class="">
+                            <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                   [(ngModel)]="item.ir" [name]="'ir_' + i" />
+                          </td>
+                        }
+                        @else {
+                          <td class="">
+                            <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                   [(ngModel)]="item.icms" [name]="'icms_' + i" />
+                          </td>
+                          <td class="">
+                            <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                   [(ngModel)]="item.ipi" [name]="'ipi_' + i" />
+                          </td>
+                        }
+                        <td class="">
                           <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
-                                 [(ngModel)]="item.aliquotaIcms" [name]="'icms_' + i" />
+                                 [(ngModel)]="item.pis" [name]="'pis_' + i" />
+                        </td>
+                        <td class="">
+                          <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
+                                 [(ngModel)]="item.cofins" [name]="'cofins_' + i" />
                         </td>
 
-                        <td class="col-num">
-                          <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
-                                 [(ngModel)]="item.aliquotaIpi" [name]="'ipi_' + i" />
-                        </td>
-
-                        <td class="col-num">
-                          <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
-                                 [(ngModel)]="item.aliquotaPis" [name]="'pis_' + i" />
-                        </td>
-
-                        <td class="col-num">
-                          <input class="en-input-tabela en-input-num" type="number" min="0" max="100" step="0.01"
-                                 [(ngModel)]="item.aliquotaCofins" [name]="'cofins_' + i" />
-                        </td>
-
-                        <td class="col-num col-subtotal">
+                        <td class=" col-subtotal">
                           {{ item.subtotal | moeda }}
                         </td>
                       </tr>
@@ -346,17 +370,33 @@
                   <span>{{ valorIcms | moeda }}</span>
                 </div>
                 <div class="en-total-linha en-total-icms">
-                  <span>IPI</span>
-                  <span>{{ valorIpi | moeda }}</span>
-                </div>
-                <div class="en-total-linha en-total-icms">
-                  <span>PIS</span>
-                  <span>{{ valorPis | moeda }}</span>
-                </div>
-                <div class="en-total-linha en-total-icms">
                   <span>COFINS</span>
                   <span>{{ valorCofins | moeda }}</span>
                 </div>
+                @if (isNotaServico()) {
+                  <div class="en-total-linha en-total-icms">
+                    <span>ISSQN</span>
+                    <span>{{ valorIss | moeda }}</span>
+                  </div>
+                  <div class="en-total-linha en-total-icms">
+                    <span>INSS</span>
+                    <span>{{ valorInss | moeda }}</span>
+                  </div>
+                  <div class="en-total-linha en-total-icms">
+                    <span>IRRF</span>
+                    <span>{{ valorIr | moeda }}</span>
+                  </div>
+                } @else {
+
+                  <div class="en-total-linha en-total-icms">
+                    <span>IPI</span>
+                    <span>{{ valorIpi | moeda }}</span>
+                  </div>
+                  <div class="en-total-linha en-total-icms">
+                    <span>PIS</span>
+                    <span>{{ valorPis | moeda }}</span>
+                  </div>
+                }
                 <mat-divider></mat-divider>
                 <div class="en-total-linha en-total-final">
                   <span>Total da Nota</span>
@@ -394,7 +434,7 @@
         Cancelar
       </button>
 
-      <button matButton="filled" type="submit" form="form-nf" [disabled]="invalido || salvando()">
+      <button matButton="filled" type="button" form="form-nf" (click)="onSalvar()" [disabled]="invalido || salvando()">
         <mat-icon fontIcon="receipt_long"></mat-icon>
         {{ salvando() ? 'Emitindo...' : 'Salvar Nota Fiscal' }}
       </button>

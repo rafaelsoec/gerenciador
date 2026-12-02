@@ -64,14 +64,14 @@ export class SelectAutocompleteComponent
 {
   @Input({ required: true }) label = '';
   @Input() placeholder = '';
+  @Input() mensagemNaoEncontrada = 'Nenhuma opção encontrada';
   @Input() mode: SelectMode = 'single';
   @Input() options: OpcaoCampo[] | undefined = [];
   @Input() disabled = false;
   @Input() obrigatorio: boolean | undefined = false;
   @Input() pipe: PipeTransform | null | undefined;
   @Input() somenteBordaInferior = false;
-  @Input() cor = "white";
-  
+  @Input() cor = 'white';
 
   @Output() selectionChange = new EventEmitter<OpcaoCampo | OpcaoCampo[] | null>();
 

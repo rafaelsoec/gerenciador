@@ -207,40 +207,57 @@
   color: #1f2328;
   margin-top: 2px;
 }
-
-/* ── Tabela de itens ── */
 .en-itens-tabela-wrapper {
+  width: 100%;
   overflow-x: auto;
 }
 
 .en-itens-tabela {
   width: 100%;
+  min-width: 1100px;
+  table-layout: fixed;
   border-collapse: collapse;
-  font-size: 0.85rem;
+}
+
+.en-itens-tabela th,
+.en-itens-tabela td {
+  box-sizing: border-box;
+  padding: 8px 6px;
+  vertical-align: middle;
+  text-align: center;
 }
 
 .en-itens-tabela th {
-  background: #173B5E;
-  color: #fff;
-  padding: 8px 10px;
-  text-align: left;
-  font-weight: 500;
-  font-size: 0.78rem;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 .en-itens-tabela td {
-  padding: 6px 8px;
-  border-bottom: 1px solid #e5e7eb;
-  vertical-align: middle;
+  overflow: hidden;
 }
 
-.en-itens-tabela tbody tr:hover {
-  background: #f7f8fa;
+.en-input-tabela {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.en-itens-tabela .col-produto {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.en-itens-tabela .col-subtotal {
+  text-align: right;
+  white-space: nowrap;
 }
 
 .col-produto  { min-width: 160px; font-weight: 500; }
-.col-num      { text-align: right; }
+.col-num      { text-align: center; }
 .col-subtotal { font-weight: 600; color: #173B5E; white-space: nowrap; }
 
 .en-input-tabela {

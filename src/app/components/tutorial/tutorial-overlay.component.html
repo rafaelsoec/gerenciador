@@ -1,7 +1,7 @@
 <!-- ══════════════════════════════════════════════════
      BOTÃO FLUTUANTE "?" para abrir o menu de tutoriais
      ══════════════════════════════════════════════════ -->
-@if (!tutorial.ativo()) {
+@if (!tutorial.ativo() && rotaHabilitada()) {
   <button class="fab-tutorial" (click)="menuAberto = !menuAberto" [class.ativo]="menuAberto"
           aria-label="Abrir tutoriais interativos" title="Tutoriais">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"

@@ -491,3 +491,71 @@ body.dark .cor-branca,
 body.dark .icone-branco {
   color: rgba(252, 252, 252, 0.76) !important;
 }
+
+/* =========================================
+   ELEMENTOS DESABILITADOS - TEMA CLARO
+========================================= */
+
+body:not(.dark) [disabled],
+body:not(.dark) :disabled {
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+  color: #6c757d !important;
+  border-color: #adb5bd !important;
+  background-color: #f1f3f5 !important;
+}
+
+/* =========================================
+   ELEMENTOS DESABILITADOS - TEMA DARK
+========================================= */
+
+body.dark [disabled],
+body.dark :disabled {
+  cursor: not-allowed !important;
+  opacity: 0.65 !important;
+}
+
+/* =========================================
+   ANGULAR MATERIAL - TEMA CLARO
+========================================= */
+
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled {
+  opacity: 1 !important;
+}
+
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mdc-text-field {
+  background-color: #f1f3f5 !important;
+}
+
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mdc-floating-label,
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mat-mdc-input-element {
+  color: #6c757d !important;
+  -webkit-text-fill-color: #6c757d !important;
+}
+
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mdc-notched-outline__leading,
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mdc-notched-outline__notch,
+body:not(.dark) .mat-mdc-form-field.mat-form-field-disabled
+.mdc-notched-outline__trailing {
+  border-color: #adb5bd !important;
+}
+
+/* =========================================
+   ANGULAR MATERIAL - TEMA DARK
+========================================= */
+
+body.dark .mat-mdc-form-field.mat-form-field-disabled {
+  opacity: 0.65 !important;
+}
+
+body.dark .mat-mdc-select.mat-mdc-select-disabled,
+body.dark .mat-mdc-checkbox.mat-mdc-checkbox-disabled,
+body.dark .mat-mdc-radio-button.mat-mdc-radio-disabled,
+body.dark .mat-mdc-slide-toggle.mat-mdc-slide-toggle-disabled {
+  opacity: 0.65 !important;
+}

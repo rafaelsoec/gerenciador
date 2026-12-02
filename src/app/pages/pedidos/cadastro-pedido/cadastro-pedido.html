@@ -12,7 +12,7 @@
 
   <!-- Corpo com scroll -->
   <app-scroll [vertical]="true" [horizontal]="false" [scrollbarOffset]="10">
-    <form *ngIf="form" id="form-cadastro-pedido" (ngSubmit)="onSalvar()" novalidate>
+    <form *ngIf="form" id="form-cadastro-pedido"  novalidate>
 
       <!-- ==== SECAO: DADOS DO PEDIDO ==== -->
       <div class="en-secao">
@@ -103,8 +103,8 @@
           Cancelar
         </button>
 
-        <button class="p-3"  style="border: 1px solid gray; margin-left: 5px;" matButton="filled" type="submit"
-                [disabled]="disabled() || invalido()">
+        <button class="p-3"  style="border: 1px solid gray; margin-left: 5px;" matButton="filled" type="button"
+                [disabled]="disabled() || invalido()" (click)="onSalvar()">
           <mat-icon fontIcon="save"></mat-icon>
           {{ id ? 'Salvar Alterações' : 'Salvar Pedido' }}
         </button>

@@ -128,7 +128,16 @@ export class NovaEmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaIcms)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.icms)) / 100,
+      0,
+    );
+  }
+
+  get valorIr(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.ir)) / 100,
       0,
     );
   }
@@ -137,7 +146,16 @@ export class NovaEmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaIpi)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.ipi)) / 100,
+      0,
+    );
+  }
+
+  get valorInss(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.inss)) / 100,
       0,
     );
   }
@@ -146,7 +164,16 @@ export class NovaEmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaPis)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.pis)) / 100,
+      0,
+    );
+  }
+
+  get valorIss(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.issqn)) / 100,
       0,
     );
   }
@@ -155,7 +182,7 @@ export class NovaEmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaCofins)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.cofins)) / 100,
       0,
     );
   }
@@ -226,7 +253,7 @@ export class NovaEmissaoNFComponent implements OnInit {
   }
 
   public atualizarDestinatario(dados: any) {
-   this.preencherForm((dados as OpcaoCampo).value as PedidoDTO, new NotaFiscalDTO());
+    this.preencherForm((dados as OpcaoCampo).value as PedidoDTO, new NotaFiscalDTO());
   }
 
   private preencherForm(pedido: PedidoDTO, notaFiscal: NotaFiscalDTO): void {
@@ -234,7 +261,7 @@ export class NovaEmissaoNFComponent implements OnInit {
     const cliente = pedido.cliente ?? new ClienteDTO();
     this.form = {
       tipo: TipoNotaFiscalEnum.NFE,
-      naturezaOperacao: NaturezaOperacaoEnum.VENDA,
+      naturezaOperacao: NaturezaOperacaoEnum.NONE,
       serie: '1',
       status: StatusNotaFiscalEnum.RASCUNHO,
       dataEmissao: hoje,
@@ -263,10 +290,13 @@ export class NovaEmissaoNFComponent implements OnInit {
       descricao: item.descricao,
       precoUnitario: NumberUtils.toNumber(item.precoUnitario),
       desconto: NumberUtils.toNumber(item.desconto),
-      aliquotaIcms: NumberUtils.toNumber(item.aliquotaIcms),
-      aliquotaIpi: NumberUtils.toNumber(item.aliquotaIpi),
-      aliquotaPis: NumberUtils.toNumber(item.aliquotaPis),
-      aliquotaCofins: NumberUtils.toNumber(item.aliquotaCofins),
+      icms: NumberUtils.toNumber(item.icms),
+      issqn: NumberUtils.toNumber(item.issqn),
+      ipi: NumberUtils.toNumber(item.ipi),
+      pis: NumberUtils.toNumber(item.pis),
+      ir: NumberUtils.toNumber(item.ir),
+      inss: NumberUtils.toNumber(item.inss),
+      cofins: NumberUtils.toNumber(item.cofins),
       ncm: item.ncm,
       cfop: item.cfop,
       subtotal: NumberUtils.toNumber(item.subtotal),
@@ -311,6 +341,9 @@ export class NovaEmissaoNFComponent implements OnInit {
       valorIpi: this.valorIpi,
       valorPis: this.valorPis,
       valorCofins: this.valorCofins,
+      valorInss: this.valorInss,
+      valorIr: this.valorIr,
+      valorIssqn: this.valorIss,
       valorTotal: this.valorTotal,
       formaPagamento: this.form.formaPagamento,
       transportadoraId: this.form.transportadoraId,
@@ -392,5 +425,9 @@ export class NovaEmissaoNFComponent implements OnInit {
     return texto
       .substring(0, Math.min(texto.length, limiteCaracteres))
       .concat(limiteCaracteres > texto.length ? '' : '...');
+  }
+
+  isNotaServico() {
+    return this.form.tipo == TipoNotaFiscalEnum.NFSE;
   }
 }

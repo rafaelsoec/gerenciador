@@ -7,10 +7,13 @@ export interface ItemPedidoDTO {
   precoUnitario: number;
   desconto: number;
   subtotal: number;
-  aliquotaIcms: number;
-  aliquotaIpi: number;
-  aliquotaPis: number;
-  aliquotaCofins: number;
+  icms: number;
+  issqn: number;
+  ipi: number;
+  pis: number;
+  ir: number;
+  inss: number;
+  cofins: number;
   ncm: string;
   cfop: string;
 }

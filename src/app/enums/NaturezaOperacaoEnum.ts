@@ -1,4 +1,5 @@
 ﻿export enum NaturezaOperacaoEnum {
+  NONE = '',
   VENDA = 'VENDA',
   DEVOLUCAO = 'DEVOLUCAO',
   TRANSFERENCIA = 'TRANSFERENCIA',
@@ -7,6 +8,7 @@
 }
 
 export const NaturezaOperacaoLabel: Record<NaturezaOperacaoEnum, string> = {
+  [NaturezaOperacaoEnum.NONE]: 'Selecione uma natureza de operação',
   [NaturezaOperacaoEnum.VENDA]: 'Venda de Mercadoria',
   [NaturezaOperacaoEnum.DEVOLUCAO]: 'Devolucao de Mercadoria',
   [NaturezaOperacaoEnum.TRANSFERENCIA]: 'Transferencia',

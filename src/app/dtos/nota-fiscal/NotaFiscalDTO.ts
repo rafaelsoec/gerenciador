@@ -43,6 +43,9 @@ export class NotaFiscalDTO {
   valorPis!: number;
   valorCofins!: number;
   valorTotal!: number;
+  valorInss!: number;
+  valorIssqn!: number;
+  valorIr!: number;
 
   // Pagamento
   formaPagamento!: string;

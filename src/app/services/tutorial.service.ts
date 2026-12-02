@@ -131,6 +131,7 @@ export class TutorialService {
   readonly ehPrimeiroPasso = computed(() => this.passoAtual() === 0);
 
   iniciar(tutorialId: string, router: Router): void {
+    debugger;
     const tutorial = TUTORIAIS.find((t) => t.id === tutorialId);
     if (!tutorial) return;
     this._router = router;

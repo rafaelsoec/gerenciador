@@ -34,6 +34,7 @@ export interface ItemTabela {
   icone: string;
   isSvg?: boolean;
   nome: string;
+  condicao?: (item?: any) => boolean;
   function: (item?: any) => void;
 }
 

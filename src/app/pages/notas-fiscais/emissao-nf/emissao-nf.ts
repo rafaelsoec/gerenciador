@@ -157,7 +157,7 @@ export class EmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaIcms)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.icms)) / 100,
       0,
     );
   }
@@ -166,7 +166,7 @@ export class EmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaIpi)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.ipi)) / 100,
       0,
     );
   }
@@ -175,7 +175,7 @@ export class EmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaPis)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.pis)) / 100,
       0,
     );
   }
@@ -184,7 +184,34 @@ export class EmissaoNFComponent implements OnInit {
     return this.itens.reduce(
       (s, i) =>
         NumberUtils.toNumber(s) +
-        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.aliquotaCofins)) / 100,
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.cofins)) / 100,
+      0,
+    );
+  }
+
+  get valorInss(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.inss)) / 100,
+      0,
+    );
+  }
+
+  get valorIss(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.issqn)) / 100,
+      0,
+    );
+  }
+
+  get valorIr(): number {
+    return this.itens.reduce(
+      (s, i) =>
+        NumberUtils.toNumber(s) +
+        (NumberUtils.toNumber(i.subtotal) * NumberUtils.toNumber(i.ir)) / 100,
       0,
     );
   }
@@ -271,8 +298,8 @@ export class EmissaoNFComponent implements OnInit {
     const hoje = DateUtils.formatar(new Date(), 'DD/MM/YYYY');
     const cliente = pedido.cliente;
     this.form = {
-      tipo: TipoNotaFiscalEnum.NFE,
-      naturezaOperacao: NaturezaOperacaoEnum.VENDA,
+      tipo: notaFiscal.tipo ?? TipoNotaFiscalEnum.NFE,
+      naturezaOperacao: notaFiscal.naturezaOperacao ?? NaturezaOperacaoEnum.VENDA,
       serie: '1',
       status: StatusNotaFiscalEnum.RASCUNHO,
       dataEmissao: hoje,
@@ -301,10 +328,13 @@ export class EmissaoNFComponent implements OnInit {
       descricao: item.descricao,
       precoUnitario: NumberUtils.toNumber(item.precoUnitario),
       desconto: NumberUtils.toNumber(item.desconto),
-      aliquotaIcms: NumberUtils.toNumber(item.aliquotaIcms),
-      aliquotaIpi: NumberUtils.toNumber(item.aliquotaIpi),
-      aliquotaPis: NumberUtils.toNumber(item.aliquotaPis),
-      aliquotaCofins: NumberUtils.toNumber(item.aliquotaCofins),
+      icms: NumberUtils.toNumber(item.icms),
+      ipi: NumberUtils.toNumber(item.ipi),
+      pis: NumberUtils.toNumber(item.pis),
+      issqn: NumberUtils.toNumber(item.issqn),
+      inss: NumberUtils.toNumber(item.inss),
+      ir: NumberUtils.toNumber(item.ir),
+      cofins: NumberUtils.toNumber(item.cofins),
       ncm: item.ncm,
       cfop: item.cfop,
       subtotal: NumberUtils.toNumber(item.subtotal),
@@ -345,10 +375,13 @@ export class EmissaoNFComponent implements OnInit {
       valorFrete: this.form.valorFrete || 0,
       valorSeguro: this.form.valorSeguro || 0,
       valorOutros: this.form.valorOutros || 0,
+      valorIssqn: this.valorIss,
       valorIcms: this.valorIcms,
       valorIpi: this.valorIpi,
       valorPis: this.valorPis,
       valorCofins: this.valorCofins,
+      valorInss: this.valorInss,
+      valorIr: this.valorIr,
       valorTotal: this.valorTotal,
       formaPagamento: this.form.formaPagamento,
       transportadoraId: this.form.transportadoraId,
@@ -405,5 +438,9 @@ export class EmissaoNFComponent implements OnInit {
 
   getSubTitulo(): string {
     return `Pedido #${this.pedido?.id} --- ${this.pedido?.clienteNome}`;
+  }
+
+  isNotaServico() {
+    return this.form.tipo == TipoNotaFiscalEnum.NFSE;
   }
 }
