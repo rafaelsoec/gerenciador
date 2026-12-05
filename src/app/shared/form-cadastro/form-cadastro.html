@@ -34,6 +34,18 @@
             </mat-form-field>
           }
 
+
+          @if (campo.tipo === 'municipio') {
+            <div>
+              <app-municipio
+                [label]=" campo.obrigatorio ? campo.label +' *' : campo.label"
+                [name]="campo.nome"
+                [uf]="_form()[campo.dependente ?? '']"
+                [(ngModel)]="_form()[campo.nome]"
+              />
+            </div>
+          }
+
           <!-- SELECT -->
           @if (campo.tipo === 'select') {
             <mat-form-field appearance="outline" class="campo-full">
@@ -69,7 +81,7 @@
           }
 
           @if (campo.tipo === 'moeda') {
-            <div >
+            <div>
               <app-moeda
                 [label]=" campo.obrigatorio ? campo.label +' *' : campo.label"
                 name="desconto"

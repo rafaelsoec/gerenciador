@@ -16,6 +16,7 @@ import { SelectAutocompleteComponent } from '../auto-select/auto-select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { ItensPedidoComponent } from '../../pages/pedidos/itens/item-pedido';
 import { CampoMoedaComponent } from '../../components/moeda/moeda.component';
+import { CampoMunicipioComponent } from '../../components/municipio/municipio.component';
 
 /** Tipos de campo suportados pelo formulário genérico. */
 export type TipoCampo =
@@ -28,7 +29,8 @@ export type TipoCampo =
   | 'data'
   | 'textarea'
   | 'produto'
-  | 'moeda';
+  | 'moeda'
+  | 'municipio';
 
 /** Opção para campos do tipo select ou radio. */
 export interface OpcaoCampo {
@@ -54,6 +56,7 @@ export interface OpcaoCampo {
 export interface CampoFormulario {
   /** Nome da propriedade no objeto retornado pelo evento `salvar`. */
   nome: string;
+  dependente?: string;
   /** Rótulo exibido ao usuário. */
   label: string;
   /** Tipo do controle de entrada. */
@@ -120,6 +123,7 @@ export interface FormCadastroDialogData {
     SelectAutocompleteComponent,
     ItensPedidoComponent,
     CampoMoedaComponent,
+    CampoMunicipioComponent,
   ],
   templateUrl: './form-cadastro.html',
   styleUrl: './form-cadastro.css',

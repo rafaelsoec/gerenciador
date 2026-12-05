@@ -12,9 +12,12 @@ import { FormaPagamentoEnum } from '../../enums/FormaPagamentoEnum';
 import { StatusPedidoEnum } from '../../enums/StatusPedidoEnum';
 import { StatusPedidoPipe } from '../../pipes/status-pedido-pipe';
 import { CampoMoedaComponent } from '../../components/moeda/moeda.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
-import { InputVisualizadorDocumento, VisualizadorDocumentoComponent } from '../../components/visualizador-documento/visualizador-documento.component';
+import {
+  InputVisualizadorDocumento,
+  VisualizadorDocumentoComponent,
+} from '../../components/visualizador-documento/visualizador-documento.component';
 
 @Component({
   selector: 'app-pedidos',
@@ -38,7 +41,7 @@ export class PedidosComponent implements OnInit {
   documento: any;
 
   readonly colunas: ColunaTabela[] = [
-    { campo: 'clienteNome', header: 'Cliente', editavel: false, width: '25%' },
+    { campo: 'clienteNome', header: 'Cliente', editavel: false, width: '25%', isFiltro: true },
     {
       campo: 'status',
       header: 'Status',
@@ -46,6 +49,7 @@ export class PedidosComponent implements OnInit {
       pipe: new StatusPedidoPipe(),
       opcoes: Object.values(StatusPedidoEnum),
       width: '10%',
+      isFiltro: true,
     },
     {
       campo: 'formaPagamento',
@@ -54,6 +58,7 @@ export class PedidosComponent implements OnInit {
       opcoes: Object.values(FormaPagamentoEnum),
       editavel: true,
       width: '15%',
+      isFiltro: true,
     },
     {
       campo: 'valorTotal',
@@ -61,6 +66,7 @@ export class PedidosComponent implements OnInit {
       editavel: true,
       mascara: CampoMoedaComponent.MASCARA_MOEDA,
       width: '10%',
+      isFiltro: false,
     },
     {
       campo: 'desconto',
@@ -68,6 +74,7 @@ export class PedidosComponent implements OnInit {
       editavel: true,
       mascara: CampoMoedaComponent.MASCARA_MOEDA,
       width: '8%',
+      isFiltro: false,
     },
     {
       campo: 'frete',
@@ -75,6 +82,7 @@ export class PedidosComponent implements OnInit {
       editavel: true,
       mascara: CampoMoedaComponent.MASCARA_MOEDA,
       width: '8%',
+      isFiltro: false,
     },
     {
       campo: 'dataEntrega',
@@ -82,8 +90,9 @@ export class PedidosComponent implements OnInit {
       mascara: '00/00/0000',
       editavel: true,
       width: '12%',
+      isFiltro: true,
     },
-    { campo: 'criadoEm', header: 'Criado Em', editavel: false, width: '12%' },
+    { campo: 'criadoEm', header: 'Criado Em', editavel: false, width: '12%', isFiltro: false },
   ];
 
   readonly icones: ItemTabela[] = [
@@ -106,11 +115,11 @@ export class PedidosComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this._buscar(0, this.tamanhoPagina());
+    this._buscar('', 0, this.tamanhoPagina());
   }
 
-  private _buscar(page: number, size: number): void {
-    this.pedidoService.listar({ page, size, sort: 'id,asc' }).subscribe((pagina) => {
+  private _buscar(texto: string, page: number, size: number): void {
+    this.pedidoService.listar({ texto, page, size, sort: 'id,asc' }).subscribe((pagina) => {
       this.pedidos.set(pagina.conteudo);
       this.totalElementos.set(pagina.totalElementos);
       this.paginaAtual.set(pagina.paginaAtual);
@@ -119,7 +128,7 @@ export class PedidosComponent implements OnInit {
   }
 
   onPaginaAlterada(event: PageEvent): void {
-    this._buscar(event.pageIndex, event.pageSize);
+    this._buscar('', event.pageIndex, event.pageSize);
   }
 
   onNovo(): void {
@@ -189,14 +198,18 @@ export class PedidosComponent implements OnInit {
             data: {
               documento: documento,
               nomeDocumento: nomeArquivo,
-              email: ""
-            }
-          }
+              email: '',
+            },
+          },
         );
       },
       error: (erro) => {
         this.alertaService.erro(erro);
       },
     });
+  }
+
+  public onBuscar(texto: string) {
+    this._buscar(texto, 0, this.tamanhoPagina());
   }
 }

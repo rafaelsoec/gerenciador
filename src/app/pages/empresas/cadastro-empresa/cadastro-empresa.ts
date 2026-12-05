@@ -19,6 +19,7 @@ import { AmbienteFiscalEnum, AmbienteFiscalLabel } from '../../../enums/Ambiente
 import { ScrollComponent } from '../../../components/scroll/scroll.component';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { Constantes } from '../../../constantes/Constantes';
+import { CampoMunicipioComponent } from '../../../components/municipio/municipio.component';
 
 interface CadastroEmpresaForm {
   razaoSocial: string;
@@ -57,6 +58,7 @@ interface CadastroEmpresaForm {
     NgxMaskDirective,
     ScrollComponent,
     FooterComponent,
+    CampoMunicipioComponent,
   ],
   templateUrl: './cadastro-empresa.html',
   styleUrl: './cadastro-empresa.css',

@@ -13,8 +13,21 @@ export class TransportadoraService {
 
   /** GET /transportadoras  ?  lista paginada */
   listar(params: PaginacaoParams = {}): Observable<RespostaPaginada<TransportadoraDTO>> {
-    const { page = 0, size = 20, sort = 'id,asc' } = params;
-    const httpParams = new HttpParams().set('page', page).set('size', size).set('sort', sort);
+    const {
+      page = 0,
+      size = 20,
+      sort = 'id,asc',
+      texto = '',
+      dataFim = '',
+      dataInicio = '',
+    } = params;
+    const httpParams = new HttpParams()
+      .set('page', page)
+      .set('size', size)
+      .set('texto', texto)
+      .set('dataInicio', dataInicio)
+      .set('dataFim', dataFim)
+      .set('sort', sort);
     return this.http.get<RespostaPaginada<TransportadoraDTO>>(this.url, { params: httpParams });
   }
 

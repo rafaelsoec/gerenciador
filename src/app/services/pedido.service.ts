@@ -52,8 +52,21 @@ export class PedidoService {
 
   /** GET /pedidos  →  lista paginada */
   listar(params: PaginacaoParams = {}): Observable<RespostaPaginada<PedidoDTO>> {
-    const { page = 0, size = 20, sort = 'id,asc' } = params;
-    const httpParams = new HttpParams().set('page', page).set('size', size).set('sort', sort);
+    const {
+      page = 0,
+      size = 20,
+      sort = 'id,asc',
+      texto = '',
+      dataFim = '',
+      dataInicio = '',
+    } = params;
+    const httpParams = new HttpParams()
+      .set('page', page)
+      .set('size', size)
+      .set('texto', texto)
+      .set('dataInicio', dataInicio)
+      .set('dataFim', dataFim)
+      .set('sort', sort);
     return this.http.get<RespostaPaginada<PedidoDTO>>(this.url, { params: httpParams });
   }
 

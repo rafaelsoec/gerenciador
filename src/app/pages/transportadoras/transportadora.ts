@@ -8,7 +8,6 @@ import { ColunaTabela, TabelaComponent } from '../../shared/tabela/tabela';
 import { HeaderPaginaComponent } from '../../shared/header-pagina/header-pagina';
 import { TransportadoraDTO } from '../../dtos/TransportadoraDTO';
 import { TransportadoraService } from '../../services/transportadora.service';
-import { ModalidadeFreteEnum, modalidadeFreteLabel } from '../../enums/ModalidadeFreteEnum';
 import { ModalidadeFretePipe } from '../../pipes/modalidade-frete-pipe';
 
 @Component({
@@ -29,25 +28,26 @@ export class TransportadoraComponent implements OnInit {
   readonly tamanhoPagina = signal<number>(5);
 
   readonly colunas: ColunaTabela[] = [
-    { campo: 'nome', header: 'Nome', editavel: true, width: '40%' },
-    { campo: 'identificador', header: 'Cpf/Cnpj', editavel: false, width: '25%' },
+    { campo: 'nome', header: 'Nome', editavel: true, width: '40%', isFiltro: true },
+    { campo: 'identificador', header: 'Cpf/Cnpj', editavel: false, width: '25%', isFiltro: true },
     {
       campo: 'modalidadeFrete',
       pipe: new ModalidadeFretePipe(),
       header: 'Modalidade de Frete',
       editavel: true,
       width: '10%',
+      isFiltro: true,
     },
-    { campo: 'municipio', header: 'Municipio', editavel: true, width: '20%' },
-    { campo: 'uf', header: 'UF', editavel: true, width: '5%' },
+    { campo: 'municipio', header: 'Municipio', editavel: true, width: '20%', isFiltro: true },
+    { campo: 'uf', header: 'UF', editavel: true, width: '5%', isFiltro: true },
   ];
 
   ngOnInit(): void {
-    this._buscar(0, this.tamanhoPagina());
+    this._buscar('', 0, this.tamanhoPagina());
   }
 
-  private _buscar(page: number, size: number): void {
-    this.transportadoraService.listar({ page, size, sort: 'id,asc' }).subscribe((pagina) => {
+  private _buscar(texto: string, page: number, size: number): void {
+    this.transportadoraService.listar({ texto, page, size, sort: 'id,asc' }).subscribe((pagina) => {
       this.transportadoras.set(pagina.conteudo);
       this.totalElementos.set(pagina.totalElementos);
       this.paginaAtual.set(pagina.paginaAtual);
@@ -56,7 +56,7 @@ export class TransportadoraComponent implements OnInit {
   }
 
   onPaginaAlterada(event: PageEvent): void {
-    this._buscar(event.pageIndex, event.pageSize);
+    this._buscar('', event.pageIndex, event.pageSize);
   }
 
   onNovo(): void {
@@ -78,5 +78,9 @@ export class TransportadoraComponent implements OnInit {
         this.alertaService.erro(erro.error);
       },
     });
+  }
+
+  public onBuscar(texto: string) {
+    this._buscar(texto, 0, this.tamanhoPagina());
   }
 }

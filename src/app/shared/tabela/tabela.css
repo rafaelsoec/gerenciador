@@ -121,3 +121,54 @@ app-paginador {
   color: inherit !important;
   caret-color: #3b82f6;
 }
+
+.campo-busca {
+  width: 100%;
+
+  --mat-form-field-container-height: 34px;
+  --mat-form-field-container-vertical-padding: 4px;
+
+  .mat-mdc-form-field-flex {
+    height: 34px !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    height: 34px !important;
+    padding: 0 10px !important;
+    border-radius: 80px !important;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .mdc-notched-outline__leading {
+    width: 18px !important;
+    border-radius: 50px 0 0 60px !important;
+  }
+
+  .mdc-notched-outline__trailing {
+    border-radius: 0 80px 80px 0 !important;
+  }
+
+  input.mat-mdc-input-element {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 20px !important;
+    font-size: 12px !important;
+  }
+
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix {
+    padding: 0 3px !important;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+  }
+}
+

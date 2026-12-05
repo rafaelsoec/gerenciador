@@ -1,0 +1,11 @@
+<app-select-autocomplete
+  [label]="label()"
+  [obrigatorio]="required()"
+  [placeholder]="carregandoMunicipios() ? 'Carregando municípios...' : placeholder()"
+  mode="single"
+  [options]="municipiosFiltrados()"
+  [ngModel]="municipioSelecionado()"
+  [disabled]="isDisabled || carregandoMunicipios()"
+  (ngModelChange)="selecionarMunicipio($event)"
+>
+</app-select-autocomplete>

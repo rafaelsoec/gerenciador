@@ -21,6 +21,7 @@
       [paginacaoExterna]="true"
       [totalElementos]="totalElementos()"
       [itensPorPagina]="tamanhoPagina()"
+      (buscar)="onBuscar($event)"
       (excluir)="onExcluir($event)"
       (paginaAlterada)="onPaginaAlterada($event)" />
   </div>

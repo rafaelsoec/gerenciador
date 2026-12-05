@@ -81,10 +81,10 @@ export class NotasFiscaisComponent implements OnInit {
   ];
 
   readonly colunas: ColunaTabela[] = [
-    { campo: 'numero', header: 'Numero', editavel: false, width: '8%' },
-    { campo: 'serie', header: 'Serie', editavel: false, width: '6%' },
-    { campo: 'tipoLabel', header: 'Tipo', editavel: false, width: '10%' },
-    { campo: 'statusLabel', header: 'Status', editavel: false, width: '10%' },
+    { campo: 'numero', header: 'Numero', editavel: false, width: '8%', isFiltro: true },
+    { campo: 'serie', header: 'Serie', editavel: false, width: '6%', isFiltro: true },
+    { campo: 'tipoLabel', header: 'Tipo', editavel: false, width: '10%', isFiltro: true },
+    { campo: 'statusLabel', header: 'Status', editavel: false, width: '10%', isFiltro: true },
     {
       campo: 'naturezaOperacao',
       header: 'Natureza',
@@ -92,22 +92,29 @@ export class NotasFiscaisComponent implements OnInit {
       opcoes: Object.values(NaturezaOperacaoEnum),
       editavel: false,
       width: '18%',
+      isFiltro: true,
     },
-    { campo: 'destinatarioNome', header: 'Destinatario', editavel: false, width: '22%' },
-    { campo: 'valorTotal', header: 'Valor Total', editavel: false, width: '10%' },
-    { campo: 'dataEmissao', header: 'Emissao', editavel: false, width: '10%' },
+    {
+      campo: 'destinatarioNome',
+      header: 'Destinatario',
+      editavel: false,
+      width: '22%',
+      isFiltro: true,
+    },
+    { campo: 'valorTotal', header: 'Valor Total', editavel: false, width: '10%', isFiltro: false },
+    { campo: 'dataEmissao', header: 'Emissao', editavel: false, width: '10%', isFiltro: true },
   ];
 
   ngOnInit(): void {
-    this._buscar(0, this.tamanhoPagina());
+    this._buscar('', 0, this.tamanhoPagina());
   }
 
   private validarTipoNota(nota: NotaFiscalDTO, tipoPerm: TipoNotaFiscalEnum) {
     return nota.tipo == tipoPerm;
   }
 
-  private _buscar(page: number, size: number): void {
-    this.notaFiscalService.listar({ page, size, sort: 'id,desc' }).subscribe({
+  private _buscar(texto: string, page: number, size: number): void {
+    this.notaFiscalService.listar({ texto, page, size, sort: 'id,desc' }).subscribe({
       next: (pagina) => {
         const itens = pagina.conteudo.map((n) => ({
           ...n,
@@ -126,7 +133,7 @@ export class NotasFiscaisComponent implements OnInit {
   }
 
   onPaginaAlterada(event: PageEvent): void {
-    this._buscar(event.pageIndex, event.pageSize);
+    this._buscar('', event.pageIndex, event.pageSize);
   }
 
   onNovo(): void {
@@ -190,5 +197,9 @@ export class NotasFiscaisComponent implements OnInit {
         this.alertaService.erro(erro);
       },
     });
+  }
+
+  public onBuscar(texto: string) {
+    this._buscar(texto, 0, this.tamanhoPagina());
   }
 }

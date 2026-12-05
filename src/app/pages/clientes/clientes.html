@@ -8,7 +8,7 @@
     <app-tabela [dados]="clientes()" [colunas]="colunas" corHeader="#173B5E" corTextoHeader="#ffffff"
       [exibirEdicao]="true" [exibirExclusao]="true"
       [paginacaoExterna]="true" [totalElementos]="totalElementos()" [itensPorPagina]="tamanhoPagina()"
-      (salvar)="onSalvar($event)" (excluir)="onExcluir($event)"
+      (salvar)="onSalvar($event)" (excluir)="onExcluir($event)"  (buscar)="onBuscar($event)"
       (paginaAlterada)="onPaginaAlterada($event)" />
   </div>
 

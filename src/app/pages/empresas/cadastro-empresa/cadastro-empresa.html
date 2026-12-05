@@ -126,26 +126,12 @@
 
               <div class="col-12 col-sm-4">
                 <mat-form-field appearance="outline" class="campo-full">
-                  <mat-label>Complemento</mat-label>
-                  <input matInput name="complemento" [(ngModel)]="form.complemento" maxlength="100" />
-                </mat-form-field>
-              </div>
-
-              <div class="col-12 col-sm-4">
-                <mat-form-field appearance="outline" class="campo-full">
                   <mat-label>Bairro</mat-label>
                   <input matInput name="bairro" [(ngModel)]="form.bairro" maxlength="100" />
                 </mat-form-field>
               </div>
 
-              <div class="col-12 col-sm-4">
-                <mat-form-field appearance="outline" class="campo-full">
-                  <mat-label>Municipio</mat-label>
-                  <input matInput name="municipio" [(ngModel)]="form.municipio" maxlength="100" />
-                </mat-form-field>
-              </div>
-
-              <div class="col-12 col-sm-3">
+              <div class="col-12 col-sm-2">
                 <mat-form-field appearance="outline" class="campo-full">
                   <mat-label>UF</mat-label>
                   <mat-select name="uf" [(ngModel)]="form.uf">
@@ -156,12 +142,29 @@
                 </mat-form-field>
               </div>
 
-              <div class="col-12 col-sm-4">
+              <div class="col-12 col-sm-6">
+                <app-municipio
+                  label="Municipio"
+                  name="municipio"
+                  [uf]="form.uf"
+                  [(ngModel)]="form.municipio"
+                />
+              </div>
+
+
+              <div class="col-12 col-sm-12">
                 <mat-form-field appearance="outline" class="campo-full">
-                  <mat-label>Codigo IBGE do Municipio</mat-label>
-                  <input matInput name="codigoMunicipioIbge" [(ngModel)]="form.codigoMunicipioIbge" maxlength="7" />
+                  <mat-label>Complemento</mat-label>
+                  <input matInput name="complemento" [(ngModel)]="form.complemento" maxlength="100" />
                 </mat-form-field>
               </div>
+
+<!--              <div class="col-12 col-sm-4">-->
+<!--                <mat-form-field appearance="outline" class="campo-full">-->
+<!--                  <mat-label>Codigo IBGE do Municipio</mat-label>-->
+<!--                  <input matInput name="codigoMunicipioIbge" [(ngModel)]="form.codigoMunicipioIbge" maxlength="7" />-->
+<!--                </mat-form-field>-->
+<!--              </div>-->
 
             </div>
           </div>

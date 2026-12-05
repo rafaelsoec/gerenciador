@@ -13,10 +13,20 @@ export class EmpresaService {
 
   /** GET /empresas  ?  lista paginada */
   listar(params: PaginacaoParams = {}): Observable<RespostaPaginada<EmpresaDTO>> {
-    const { page = 0, size = 20, sort = 'id,asc' } = params;
+    const {
+      page = 0,
+      size = 20,
+      sort = 'id,asc',
+      texto = '',
+      dataFim = '',
+      dataInicio = '',
+    } = params;
     const httpParams = new HttpParams()
       .set('page', page)
       .set('size', size)
+      .set('texto', texto)
+      .set('dataInicio', dataInicio)
+      .set('dataFim', dataFim)
       .set('sort', sort);
     return this.http.get<RespostaPaginada<EmpresaDTO>>(this.url, { params: httpParams });
   }

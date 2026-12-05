@@ -23,6 +23,7 @@ import { NumberUtils } from '../../utils/NumberUtils';
 })
 export class CampoMoedaComponent implements ControlValueAccessor {
   private readonly cdr = inject(ChangeDetectorRef);
+
   label = input('Valor');
   placeholder = input('0, 00');
   required = input(false);

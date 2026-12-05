@@ -40,17 +40,19 @@ export class ProdutosComponent implements OnInit {
       editavel: true,
       width: '5%',
       mascara: '0000.00.00',
+      isFiltro: true,
     },
-    { campo: 'nome', header: 'Nome', editavel: true, width: '30%' },
-    { campo: 'descricao', header: 'Descrição', editavel: true, width: '35%' },
+    { campo: 'nome', header: 'Nome', editavel: true, width: '30%', isFiltro: true },
+    { campo: 'descricao', header: 'Descrição', editavel: true, width: '35%', isFiltro: true },
     {
       campo: 'preco',
       header: 'Preço (R$)',
       editavel: true,
       width: '10%',
       mascara: CampoMoedaComponent.MASCARA_MOEDA,
+      isFiltro: false,
     },
-    { campo: 'estoque', header: 'Estoque', editavel: true, width: '10%' },
+    { campo: 'estoque', header: 'Estoque', editavel: true, width: '10%', isFiltro: false },
   ];
 
   readonly camposProduto: CampoFormulario[] = [
@@ -68,11 +70,11 @@ export class ProdutosComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this._buscar(0, this.tamanhoPagina());
+    this._buscar('', 0, this.tamanhoPagina());
   }
 
-  private _buscar(page: number, size: number): void {
-    this.produtoService.listar({ page, size, sort: 'id,asc' }).subscribe((pagina) => {
+  private _buscar(texto: string, page: number, size: number): void {
+    this.produtoService.listar({ texto, page, size, sort: 'id,asc' }).subscribe((pagina) => {
       this.produtos.set(pagina.conteudo);
       this.totalElementos.set(pagina.totalElementos);
       this.paginaAtual.set(pagina.paginaAtual);
@@ -81,7 +83,7 @@ export class ProdutosComponent implements OnInit {
   }
 
   onPaginaAlterada(event: PageEvent): void {
-    this._buscar(event.pageIndex, event.pageSize);
+    this._buscar('', event.pageIndex, event.pageSize);
   }
 
   onNovo(): void {
@@ -118,7 +120,7 @@ export class ProdutosComponent implements OnInit {
     ) as unknown as Omit<ProdutoDTO, 'id'> & { id: number };
     return this.produtoService.criar(produtoConvertido).pipe(
       tap((novo) => {
-        this._buscar(0, this.tamanhoPagina());
+        this._buscar('', 0, this.tamanhoPagina());
         this.alertaService.sucesso('Produto cadastrado com sucesso.');
       }),
       catchError((erro) => {
@@ -150,5 +152,9 @@ export class ProdutosComponent implements OnInit {
         this.alertaService.erro(erro.error);
       },
     );
+  }
+
+  public onBuscar(texto: string) {
+    this._buscar(texto, 0, this.tamanhoPagina());
   }
 }

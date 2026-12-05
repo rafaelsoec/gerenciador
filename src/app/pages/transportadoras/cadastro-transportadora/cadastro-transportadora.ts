@@ -18,6 +18,7 @@ import { TransportadoraService } from '../../../services/transportadora.service'
 import { Constantes } from '../../../constantes/Constantes';
 import { TransportadoraDTO } from '../../../dtos/TransportadoraDTO';
 import { ModalidadeFretePipe } from '../../../pipes/modalidade-frete-pipe';
+import { CampoMunicipioComponent } from '../../../components/municipio/municipio.component';
 
 interface CadastroTransportadoraForm {
   id: number | null;
@@ -51,6 +52,7 @@ interface CadastroTransportadoraForm {
     ScrollComponent,
     FooterComponent,
     ModalidadeFretePipe,
+    CampoMunicipioComponent,
   ],
   templateUrl: './cadastro-transportadora.html',
   styleUrl: './cadastro-transportadora.css',
@@ -72,7 +74,9 @@ export class CadastroTransportadoraComponent implements OnInit {
   readonly salvando = signal(false);
 
   get invalido(): boolean {
-    return !this.form.nome?.trim() || !this.form.identificador?.trim() || !this.form.telefone?.trim();
+    return (
+      !this.form.nome?.trim() || !this.form.identificador?.trim() || !this.form.telefone?.trim()
+    );
   }
 
   ngOnInit(): void {

@@ -1,7 +1,24 @@
 <div class="tabela-wrapper">
 
-  <table mat-table [dataSource]="dadosPagina()" class="tabela-mat">
+  <div class="mb-2">
+    <mat-form-field appearance="outline" class="campo-busca" subscriptSizing="dynamic">
+      <input
+        matInput
+        [(ngModel)]="termoBusca"
+        (keyup)="pesquisar()"
+        [placeholder]="'Pesquisar por ' + getPlaceholderName()">
+      <mat-icon matPrefix>search</mat-icon>
+      <button
+        mat-icon-button
+        matSuffix
+        *ngIf="termoBusca"
+        (click)="termoBusca = ''; pesquisar()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
 
+  <table mat-table [dataSource]="dadosPagina()" class="tabela-mat">
     <!-- Colunas de dados: texto normal ou input quando a linha está em edição -->
     @for (col of colunas(); track col.campo) {
       <ng-container [matColumnDef]="col.campo">

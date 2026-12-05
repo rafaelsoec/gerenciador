@@ -1,4 +1,4 @@
-import { Component, computed, HostBinding, inject, input, output, PipeTransform, signal } from '@angular/core';
+import { Component, computed, HostBinding, inject, input, OnInit, output, PipeTransform, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
@@ -15,6 +15,9 @@ import { MatOption } from '@angular/material/core';
 import { MatSelect } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
 /** Definição de uma coluna da tabela genérica. */
 export interface ColunaTabela {
   /** Chave do campo no objeto de dados (também usada como matColumnDef). */
@@ -22,6 +25,7 @@ export interface ColunaTabela {
   opcoes?: string[] | null | undefined;
   /** Texto exibido no cabeçalho da coluna. */
   header: string;
+  isFiltro: boolean;
   editavel: boolean;
   /** Largura da coluna (ex: '200px', '20%'). Opcional. */
   width?: string;
@@ -60,7 +64,7 @@ export interface ItemTabela {
   styleUrl: './tabela.css',
 })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export class TabelaComponent<T extends Record<string, any>> {
+export class TabelaComponent<T extends Record<string, any>> implements OnInit {
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
   /** Lista de objetos a exibir na tabela. */
@@ -112,6 +116,8 @@ export class TabelaComponent<T extends Record<string, any>> {
   /** Emite o objeto com os dados alterados ao confirmar a edição. */
   readonly salvar = output<T>();
 
+  readonly buscar = output<string>();
+
   /** Emite a row ao clicar em excluir. */
   readonly excluir = output<T>();
 
@@ -125,6 +131,9 @@ export class TabelaComponent<T extends Record<string, any>> {
 
   readonly _pageIndex = signal<number>(0);
   readonly _pageSize = signal<number | null>(null);
+
+  public termoBusca: string = '';
+  public exibeBusca: boolean = true;
 
   private readonly _tamanhoPaginaEfetivo = computed<number>(
     () => this._pageSize() ?? this.itensPorPagina(),
@@ -174,6 +183,15 @@ export class TabelaComponent<T extends Record<string, any>> {
   @HostBinding('style.--tabela-header-color')
   get _hostHeaderColor(): string | null {
     return this.corTextoHeader();
+  }
+
+  private pesquisaSubject = new Subject<string>();
+
+  ngOnInit(): void {
+    // this.exibeBusca = this.totalElementos() > this.itensPorPagina();
+    this.pesquisaSubject.pipe(debounceTime(500), distinctUntilChanged()).subscribe((termo) => {
+      this.buscar.emit(termo);
+    });
   }
 
   // ── helpers ───────────────────────────────────────────────────────────────
@@ -238,5 +256,22 @@ export class TabelaComponent<T extends Record<string, any>> {
     this.router.navigate([row[this.campoId()], this.rotaVisualizacao()], {
       relativeTo: this.activatedRoute,
     });
+  }
+
+  public pesquisar(): void {
+    const termo = this.termoBusca?.trim() ?? '';
+
+    if (termo.length >= 3 || termo.length <= 0) {
+      this.pesquisaSubject.next(termo);
+    }
+  }
+
+  public getPlaceholderName() {
+    var names = this.colunas()
+      .filter((col) => col.isFiltro)
+      .map((col) => col.header)
+      .join(', ');
+
+    return names.length > 20 ? names.substring(0, 60) + '...' : names;
   }
 }

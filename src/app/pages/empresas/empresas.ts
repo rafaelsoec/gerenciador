@@ -1,13 +1,12 @@
-﻿import { Component, inject, signal, OnInit } from '@angular/core';
+﻿import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 
 import { EmpresaDTO } from '../../dtos/empresa/EmpresaDTO';
 import { EmpresaService } from '../../services/empresa.service';
 import { AlertaService } from '../../services/alerta.service';
-import { TabelaComponent, ColunaTabela } from '../../shared/tabela/tabela';
+import { ColunaTabela, TabelaComponent } from '../../shared/tabela/tabela';
 import { HeaderPaginaComponent } from '../../shared/header-pagina/header-pagina';
 
 @Component({
@@ -28,19 +27,25 @@ export class EmpresasComponent implements OnInit {
   readonly tamanhoPagina = signal<number>(5);
 
   readonly colunas: ColunaTabela[] = [
-    { campo: 'razaoSocial', header: 'Razao Social', editavel: false, width: '30%' },
-    { campo: 'nomeFantasia', header: 'Nome Fantasia', editavel: false, width: '20%' },
-    { campo: 'cnpj', header: 'CNPJ', editavel: false, width: '15%' },
-    { campo: 'municipio', header: 'Municipio', editavel: false, width: '20%' },
-    { campo: 'uf', header: 'UF', editavel: false, width: '5%' },
+    { campo: 'razaoSocial', header: 'Razao Social', editavel: false, width: '30%', isFiltro: true },
+    {
+      campo: 'nomeFantasia',
+      header: 'Nome Fantasia',
+      editavel: false,
+      width: '20%',
+      isFiltro: true,
+    },
+    { campo: 'cnpj', header: 'CNPJ', editavel: false, width: '15%', isFiltro: true },
+    { campo: 'municipio', header: 'Municipio', editavel: false, width: '20%', isFiltro: true },
+    { campo: 'uf', header: 'UF', editavel: false, width: '5%', isFiltro: true },
   ];
 
   ngOnInit(): void {
-    this._buscar(0, this.tamanhoPagina());
+    this._buscar('', 0, this.tamanhoPagina());
   }
 
-  private _buscar(page: number, size: number): void {
-    this.empresaService.listar({ page, size, sort: 'id,asc' }).subscribe((pagina) => {
+  private _buscar(texto: string, page: number, size: number): void {
+    this.empresaService.listar({ texto, page, size, sort: 'id,asc' }).subscribe((pagina) => {
       this.empresas.set(pagina.conteudo);
       this.totalElementos.set(pagina.totalElementos);
       this.paginaAtual.set(pagina.paginaAtual);
@@ -49,7 +54,7 @@ export class EmpresasComponent implements OnInit {
   }
 
   onPaginaAlterada(event: PageEvent): void {
-    this._buscar(event.pageIndex, event.pageSize);
+    this._buscar('', event.pageIndex, event.pageSize);
   }
 
   onNovo(): void {
@@ -71,5 +76,9 @@ export class EmpresasComponent implements OnInit {
         this.alertaService.erro(erro.error);
       },
     });
+  }
+
+  public onBuscar(texto: string) {
+    this._buscar(texto, 0, this.tamanhoPagina());
   }
 }

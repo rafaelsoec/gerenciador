@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProdutoDTO } from '../dtos/produto/ProdutoDTO';
@@ -9,6 +9,9 @@ export interface PaginacaoParams {
   page?: number;
   size?: number;
   sort?: string;
+  texto?: string;
+  dataInicio?: string;
+  dataFim?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -20,10 +23,20 @@ export class ProdutoService {
 
   /** GET /produtos  →  lista paginada */
   listar(params: PaginacaoParams = {}): Observable<RespostaPaginada<ProdutoDTO>> {
-    const { page = 0, size = 20, sort = 'id,asc' } = params;
+    const {
+      page = 0,
+      size = 20,
+      sort = 'id,asc',
+      texto = '',
+      dataFim = '',
+      dataInicio = '',
+    } = params;
     const httpParams = new HttpParams()
       .set('page', page)
       .set('size', size)
+      .set('texto', texto)
+      .set('dataInicio', dataInicio)
+      .set('dataFim', dataFim)
       .set('sort', sort);
     return this.http.get<RespostaPaginada<ProdutoDTO>>(this.url, { params: httpParams });
   }
